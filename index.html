@@ -256,7 +256,7 @@ function norm3(v){const l=hyp(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]}
 // ---------------- constants ----------------
 let G=22,JUMP=10.4,DASH_CD=15,GRAP_RANGE=34,GRAP_CD=3;const STEP=0.55,RAD=0.35,HSTAND=1.8,HCROUCH=0.95,W=36,D=28,CEIL=11,WATER_Y=-0.62;
 let BODY_DMG=34,HEAD_DMG=150,KNIFE_DMG=22;
-const DEV={walk:1,sprint:1.28,skate:1,botAcc:1,aggr:1,timeScale:1,leechDmg:15,regen:22,splooshN:3,goldN:6,gunVol:1.15,swordDmg:1,sickAt:10,heatN:10,heatDur:20,fov:74,camDist:3.5,god:false,infAmmo:false,oneShot:false};
+const DEV={walk:1,sprint:1.28,skate:1,botAcc:1,aggr:1,timeScale:1,leechDmg:15,regen:22,splooshN:3,goldN:6,gunVol:1.15,swordDmg:1,parryCd:3,sickAt:10,heatN:10,heatDur:20,fov:74,camDist:3.5,god:false,infAmmo:false,oneShot:false};
 const PISTOLS=[
  {name:'Marshal',kind:'rev',mag:6,desc:'Long barrel, slow hammer, dead accurate. Loads one shell at a time.',rate:0.5,spread:0.2,reload:'shell',rt:0.36,col:0xc3c7cf,grip:0x5b3b22,len:0.34,ads:48,kick:2.2,auto:false,snd:{p:0.85,w:1.25},sa:true},
  {name:'Snub',kind:'rev',mag:6,desc:'Short and quick, but it kicks wide. Speedloader.',rate:0.27,spread:1.25,reload:'all',rt:1.25,col:0x2a2d33,grip:0x1a1a1a,len:0.13,ads:62,kick:3,auto:false,snd:{p:1.25,w:0.8}},
@@ -1435,7 +1435,7 @@ function readPlayer(dt){
  inp.ads=mouse[2]&&a.weapon==='gun'&&!a.board;inp.grab=!!mouse[2]&&!!a.board;inp.reload=!!pressed.KeyR;
  if(pressed.fire)a.fireBuf=0.2;else a.fireBuf-=dt;
  inp.fire=a.fireBuf>0||(mouse[0]&&(a.weapon!=='gun'||a.gun.auto));
- if(pressed.parry&&a.weapon==='sword'&&a.parryCD<=0&&a.act!=='draw'){a.parryT=0;a.parryCD=0.5;snd('parryup')}
+ if(pressed.parry&&a.weapon==='sword'&&a.parryCD<=0&&a.act!=='draw'){a.parryT=0;a.parryCD=DEV.parryCd;snd('parryup')}
  if(pressed.KeyG)toggleGrapple(a);if(pressed.KeyB)toggleBoard(a);if(pressed.KeyT)throwSploosh(a,null);
  if(pressed.Digit1)switchWeapon(a,'gun');if(pressed.Digit2)switchWeapon(a,'knife');if(pressed.Digit3)switchWeapon(a,'sword');if(pressed.Digit4)switchWeapon(a,'dual');if(pressed.Digit5)switchWeapon(a,'gut');if(pressed.KeyF)nextWeapon(a);
  const rr=Math.min(recoilRec,dt*6*0.05+recoilRec*dt*8);look.pitch-=rr;recoilRec-=rr;
@@ -1492,7 +1492,7 @@ function updateHUD(dt){
  updTags();
  {let pt='';if(a.board)pt=a.grind?'Grinding · Space to jump off':a.grounded?'B off · Shift push · A/D carve · Space ollie · hold C manual':'C flip (+A heel, +D shove-it, +S 360 flip) · hold right-click grab · turn mouse to spin';else if(!a.dead&&boards.some(b=>!b.rider&&hyp(b.p[0]-a.p[0],b.p[2]-a.p[2])<1.9&&Math.abs(b.p[1]-a.p[1])<1))pt='B · Ride skateboard';const pe=$('prompt');pe.textContent=pt;pe.style.display=pt?'block':'none'}
  $('hpn').textContent=Math.ceil(a.hp);const hf=$('hpf');hf.style.width=a.hp+'%';hf.className=a.hp<40?'low':'';
- $('wn').textContent=a.weapon==='gun'?a.gun.name:a.weapon==='sword'?'Katana':a.weapon==='dual'?'Dual Katanas':a.weapon==='gut'?'Gut Knife':'Knife';$('wn').style.color=a.weapon==='gun'&&a.gun.gold?'#ffcf3a':'';$('ws').textContent=a.weapon==='gun'?`${a.ammo} / ${a.gun.mag}${a.gun.gold?' · one-shot kills · no reload':''}`:a.weapon==='sword'?'Right-click parry · W thrust · A/D slash · S spin · chop':a.weapon==='dual'?'Heavy damage · no parry · W/A/D/S slices':a.weapon==='gut'?'5 dmg + bleed 15 every 2 s for 6 s':'Melee · backstab kills';
+ $('wn').textContent=a.weapon==='gun'?a.gun.name:a.weapon==='sword'?'Katana':a.weapon==='dual'?'Dual Katanas':a.weapon==='gut'?'Gut Knife':'Knife';$('wn').style.color=a.weapon==='gun'&&a.gun.gold?'#ffcf3a':'';$('ws').textContent=a.weapon==='gun'?`${a.ammo} / ${a.gun.mag}${a.gun.gold?' · one-shot kills · no reload':''}`:a.weapon==='sword'?(a.parryCD>0?`Parry recharging ${a.parryCD.toFixed(1)}s`:'Right-click parry ready')+' · W thrust · A/D slash · S spin · chop':a.weapon==='dual'?'Heavy damage · no parry · W/A/D/S slices':a.weapon==='gut'?'5 dmg + bleed 15 every 2 s for 6 s':'Melee · backstab kills';
  cyl.className=a.weapon==='gun'?'':'knife';$('knf').setAttribute('class',a.weapon==='knife'||a.weapon==='gut'?'on':'');$('swd').setAttribute('class',a.weapon==='sword'||a.weapon==='dual'?'on':'');
  [...cyl.children].forEach((s,i)=>s.classList.toggle('e',i>=a.ammo));cyl.style.transform=a.gun.kind==='rev'?`rotate(${-a.ammo*360/a.gun.mag}deg)`:'';
  const rl=$('rl');if(a.act==='reload'){rl.style.display='block';const pr=a.gun.reload==='shell'?(a.ammo+a.actT/a.gun.rt)/a.gun.mag:a.actT/a.gun.rt;rl.lastChild.style.width=(pr*100)+'%'}else rl.style.display='none';
@@ -1530,7 +1530,7 @@ const DEVS=[['ENEMIES'],['Enemy count',0,12,1,()=>botCount,v=>setBotCount(v)],['
  ['MOVEMENT'],['Walk speed ×',0.5,2.5,0.05,()=>DEV.walk,v=>DEV.walk=v],['Sprint ×',1,2.5,0.05,()=>DEV.sprint,v=>DEV.sprint=v],['Jump power',4,20,0.1,()=>JUMP,v=>JUMP=v],['Gravity',5,40,0.5,()=>G,v=>G=v],['Dash cooldown s',0,30,0.5,()=>DASH_CD,v=>{DASH_CD=v;player.dashCD=Math.min(player.dashCD,v)}],
  ['Grapple range',10,90,1,()=>GRAP_RANGE,v=>GRAP_RANGE=v],['Grapple cooldown s',0,10,0.1,()=>GRAP_CD,v=>GRAP_CD=v],['Skateboard speed ×',0.5,2.5,0.05,()=>DEV.skate,v=>DEV.skate=v],
  ['COMBAT'],['Body damage',5,100,1,()=>BODY_DMG,v=>BODY_DMG=v],['Head damage',10,200,1,()=>HEAD_DMG,v=>HEAD_DMG=v],['Knife damage',10,150,1,()=>KNIFE_DMG,v=>KNIFE_DMG=v],['Sword damage ×',0.2,3,0.05,()=>DEV.swordDmg,v=>DEV.swordDmg=v],
- ['Leech damage / tick',1,50,1,()=>DEV.leechDmg,v=>DEV.leechDmg=v],['Health regen / s',0,80,1,()=>DEV.regen,v=>DEV.regen=v],['Kills for Sploosh',1,10,1,()=>DEV.splooshN,v=>DEV.splooshN=v],['Kills for Golden Gun',1,20,1,()=>DEV.goldN,v=>DEV.goldN=v],['Tricks before Trick Sick',3,40,1,()=>DEV.sickAt,v=>DEV.sickAt=v],['Kills for Heat Vision',1,30,1,()=>DEV.heatN,v=>DEV.heatN=v],['Heat Vision seconds',5,60,1,()=>DEV.heatDur,v=>DEV.heatDur=v],
+ ['Leech damage / tick',1,50,1,()=>DEV.leechDmg,v=>DEV.leechDmg=v],['Health regen / s',0,80,1,()=>DEV.regen,v=>DEV.regen=v],['Kills for Sploosh',1,10,1,()=>DEV.splooshN,v=>DEV.splooshN=v],['Kills for Golden Gun',1,20,1,()=>DEV.goldN,v=>DEV.goldN=v],['Katana parry cooldown (s)',0,10,0.5,()=>DEV.parryCd,v=>DEV.parryCd=v],['Tricks before Trick Sick',3,40,1,()=>DEV.sickAt,v=>DEV.sickAt=v],['Kills for Heat Vision',1,30,1,()=>DEV.heatN,v=>DEV.heatN=v],['Heat Vision seconds',5,60,1,()=>DEV.heatDur,v=>DEV.heatDur=v],
  ['WORLD'],['Music volume',0,0.6,0.01,()=>MUS.vol,v=>{MUS.vol=v;if(MUS.g&&MUS.on)MUS.g.gain.setTargetAtTime(v,AC.currentTime,0.05)}],['Game speed ×',0.2,2,0.05,()=>DEV.timeScale,v=>DEV.timeScale=v],['Field of view',50,110,1,()=>DEV.fov,v=>DEV.fov=v],['Camera distance',1.5,8,0.1,()=>DEV.camDist,v=>DEV.camDist=v],['Mouse sensitivity',0.0005,0.006,0.0001,()=>sens,v=>sens=v],['Gun volume',0,3,0.05,()=>DEV.gunVol,v=>DEV.gunVol=v]];
 function devFmt(v,st){return st>=1?String(Math.round(v)):st>=0.01?v.toFixed(2):v.toFixed(4)}
 function buildDev(){const b=$('devbody');b.innerHTML='';for(const d of DEVS){if(d.length===1){const h=document.createElement('h4');h.textContent=d[0];b.appendChild(h);continue}
