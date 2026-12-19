@@ -706,36 +706,7 @@ class Parts{constructor(){this.l=[]}
   for(const[g,c]of this.l){const k=g.attributes.position.count;pos.set(g.attributes.position.array,o*3);nor.set(g.attributes.normal.array,o*3);_bc.set(c);for(let i=0;i<k;i++){col[(o+i)*3]=_bc.r;col[(o+i)*3+1]=_bc.g;col[(o+i)*3+2]=_bc.b}o+=k;g.dispose()}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.computeBoundingSphere();
   const grp=new THREE.Group();grp.add(new THREE.Mesh(geo,mat));if(ol&&ol!==OL_GUN)grp.add(new THREE.Mesh(geo,ol));return grp}}
-function buildGun(p){const g=new THREE.Group();const pt=new Parts(),mt=p.col,mt2=shade(p.col,0.78),gr=p.grip,dk=0x151515,L=p.len;let mzY=0.064,mzZ=-0.12-L;
- if(p.kind==='semi'){
-  pt.add(Bx(0.046,0.05,0.21),mt,0,0.07,-0.06);for(let i=0;i<5;i++)pt.add(Bx(0.049,0.034,0.005),mt2,0,0.072,0.02+i*0.01);
-  pt.add(Bx(0.04,0.035,0.17),shade(gr,1.4),0,0.03,-0.05);pt.add(Bx(0.044,0.13,0.062),gr,0,-0.04,0.03,-0.22);pt.add(Bx(0.047,0.02,0.066),dk,0,-0.108,0.046,-0.22);
-  pt.add(Cyl(0.012,0.012,0.02,8),dk,0,0.07,-0.168,Math.PI/2);pt.add(Bx(0.008,0.014,0.012),dk,0,0.1,-0.155);pt.add(Bx(0.03,0.014,0.012),dk,0,0.1,0.035);
-  pt.add(Tr(0.024,0.005,Math.PI),dk,0,0.012,-0.02,0,Math.PI/2,Math.PI);pt.add(Bx(0.008,0.028,0.01),dk,0,0.008,-0.02,0.2);mzY=0.07;mzZ=-0.18}
- else if(p.kind==='pump'){
-  pt.add(Bx(0.05,0.07,0.2),mt,0,0.04,-0.02);pt.add(Cyl(0.018,0.018,L,10),mt,0,0.065,-0.12-L/2,Math.PI/2);pt.add(Cyl(0.015,0.015,L*0.8,8),mt2,0,0.03,-0.12-L*0.4,Math.PI/2);
-  pt.add(Bx(0.052,0.05,0.16),gr,0,0.032,-0.26);for(let i=0;i<4;i++)pt.add(Bx(0.054,0.006,0.01),shade(gr,0.7),0,0.058,-0.21-i*0.03);
-  pt.add(Bx(0.044,0.12,0.06),gr,0,-0.05,0.07,-0.35);pt.add(Bx(0.046,0.07,0.26),gr,0,0.01,0.22,0.12);pt.add(Bx(0.05,0.085,0.02),dk,0,-0.006,0.355,0.12);
-  pt.add(Bx(0.008,0.012,0.012),0xd8d8d8,0,0.088,-0.11-L);pt.add(Tr(0.026,0.006,Math.PI),dk,0,0,0.02,0,Math.PI/2,Math.PI);mzY=0.065;mzZ=-0.125-L}
- else if(p.kind==='dbl'){
-  for(const q of [-1,1])pt.add(Cyl(0.017,0.017,L,10),mt,0.018*q,0.065,-0.12-L/2,Math.PI/2);pt.add(Bx(0.012,0.008,L),mt2,0,0.085,-0.12-L/2);
-  pt.add(Bx(0.07,0.06,0.12),mt2,0,0.045,-0.02);pt.add(Bx(0.06,0.035,0.18),gr,0,0.035,-0.2);pt.add(Bx(0.05,0.08,0.3),gr,0,0.005,0.17,0.18);
-  pt.add(Bx(0.012,0.03,0.03),dk,0,0.085,0.035,0.5);pt.add(Tr(0.026,0.006,Math.PI),dk,0,0,0.02,0,Math.PI/2,Math.PI);mzY=0.065;mzZ=-0.125-L}
- else{
-  pt.add(Bx(0.05,0.07,0.12),mt,0,0.035,-0.02);
-  pt.add(Bx(0.048,0.13,0.068),gr,0,-0.045,0.042,-0.3);pt.add(Sph(0.034,8,6),gr,0,-0.105,0.064,0,0,0,0.72,0.7,1.05);
-  pt.add(Cyl(0.046,0.046,0.082,12),mt2,0,0.046,-0.075,Math.PI/2);
-  for(let i=0;i<6;i++){const an=i*Math.PI/3;pt.add(Cyl(0.011,0.011,0.012,6),dk,Math.cos(an)*0.027,0.046+Math.sin(an)*0.027,-0.112,Math.PI/2)}
-  pt.add(Cyl(0.018,0.018,L,10),mt,0,0.064,-0.115-L/2,Math.PI/2);pt.add(Bx(0.012,0.012,L),mt2,0,0.08,-0.115-L/2);
-  pt.add(Cyl(0.008,0.008,L*0.7,6),mt2,0,0.038,-0.115-L*0.35,Math.PI/2);
-  pt.add(Cyl(0.021,0.021,0.016,10),dk,0,0.064,-0.11-L,Math.PI/2);pt.add(Bx(0.008,0.024,0.02),dk,0,0.088,-0.1-L);
-  pt.add(Bx(0.018,0.042,0.026),dk,0,0.085,0.035,0.45);
-  pt.add(Tr(0.028,0.006,Math.PI),dk,0,0,-0.005,0,Math.PI/2,Math.PI);pt.add(Bx(0.008,0.032,0.01),dk,0,-0.002,-0.008,0.2);mzZ=-0.12-L}
- const mat=toonMat();if(p.gold){mat.emissive.setHex(0x5a3a00);mat.metalness=0.7;mat.roughness=0.25}
- g.add(pt.build(mat,OL_GUN));
- const muzzle=new THREE.Object3D();muzzle.position.set(0,mzY,mzZ);g.add(muzzle);
- const fl=new THREE.Mesh(new THREE.OctahedronGeometry(p.pellets?0.13:0.09,0),new THREE.MeshBasicMaterial({color:0xffe08a}));fl.position.copy(muzzle.position);fl.position.z-=0.06;fl.scale.set(1,1,1.8);fl.visible=false;g.add(fl);
- g.scale.setScalar(1.35*(p.big||1));return{g,muzzle,fl}}
+
 // ---------------- realistic characters ----------------
 const smt=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
 const ga=(x,s)=>Math.exp(-(x/s)*(x/s));
@@ -744,6 +715,10 @@ function vnz(x,y,z){const ix=Math.floor(x),iy=Math.floor(y),iz=Math.floor(z),fx=
  const L=(a,b,t)=>a+(b-a)*t,c=(i,j,k)=>hsh(ix+i,iy+j,iz+k);
  return L(L(L(c(0,0,0),c(1,0,0),u),L(c(0,1,0),c(1,1,0),u),v),L(L(c(0,0,1),c(1,0,1),u),L(c(0,1,1),c(1,1,1),u),v),w)}
 // soft key light, wrap/subsurface for skin, rim light: gives the flat sewer lighting some shape on bodies
+const ENVTEX=(()=>{const mk=(a,b,c)=>{const cv=document.createElement('canvas');cv.width=cv.height=32;const x=cv.getContext('2d');const g=x.createLinearGradient(0,0,0,32);g.addColorStop(0,a);g.addColorStop(0.5,b);g.addColorStop(1,c);x.fillStyle=g;x.fillRect(0,0,32,32);return cv};
+ const side=mk('#a8a48c','#4a5246','#121612'),top=mk('#fff2d0','#f0e2bc','#e0d4ac'),bot=mk('#1a1d1a','#141714','#0c0e0c');const t=new THREE.CubeTexture([side,side,top,bot,side,side]);t.needsUpdate=true;return t})();
+function wMat(p,rim=0.55){const m=new THREE.MeshStandardMaterial(Object.assign({vertexColors:true,envMap:ENVTEX,envMapIntensity:0.9},p));m.userData.e0=new THREE.Color(p.emissive||0);m.onBeforeCompile=CHAR_SHADE(0,rim);m.customProgramCacheKey=()=>'w'+rim;return m}
+const WM={m:wMat({roughness:0.3,metalness:0.55}),d:wMat({roughness:0.45,metalness:0.45}),b:wMat({roughness:0.14,metalness:0.65,envMapIntensity:1.1}),w:wMat({roughness:0.58,metalness:0,envMapIntensity:0.35}),p:wMat({roughness:0.7,metalness:0,envMapIntensity:0.3}),k:wMat({roughness:0.92,metalness:0,envMapIntensity:0.12},0.4),g:wMat({roughness:0.22,metalness:0.7,emissive:0x2a1a00,envMapIntensity:1.2})};
 function CHAR_SHADE(sss,rim){return s=>{s.uniforms.uSss={value:sss};s.uniforms.uRim={value:rim};
  s.fragmentShader='uniform float uSss;uniform float uRim;\n'+s.fragmentShader.replace('#include <tonemapping_fragment>',
  `{vec3 nn=normalize(normal);vec3 vv=normalize(vViewPosition);vec3 kd=normalize((viewMatrix*vec4(0.35,1.0,0.25,0.0)).xyz);
@@ -754,9 +729,9 @@ function CHAR_SHADE(sss,rim){return s=>{s.uniforms.uSss={value:sss};s.uniforms.u
   float fr=pow(1.0-clamp(dot(nn,vv),0.0,1.0),2.6);gl_FragColor.rgb+=vec3(0.5,0.62,0.52)*fr*uRim*0.32;}
  #include <tonemapping_fragment>`)}}
 function charMats(c){const top=(c.fit||{}).top;
- const mk=(p,sss,rim)=>{const m=new THREE.MeshStandardMaterial(Object.assign({vertexColors:true,roughness:0.8,metalness:0},p));m.userData.e0=new THREE.Color(p.emissive||0);m.onBeforeCompile=CHAR_SHADE(sss,rim);m.customProgramCacheKey=()=>'ch'+sss+'_'+rim;return m};
+ const mk=(p,sss,rim)=>{const m=new THREE.MeshStandardMaterial(Object.assign({vertexColors:true,roughness:0.8,metalness:0,envMap:ENVTEX,envMapIntensity:0.25},p));m.userData.e0=new THREE.Color(p.emissive||0);m.onBeforeCompile=CHAR_SHADE(sss,rim);m.customProgramCacheKey=()=>'ch'+sss+'_'+rim;return m};
  return{s:mk({roughness:0.5},1,0.55),c:mk({side:THREE.DoubleSide,roughness:top==='puffer'?0.36:top==='track'?0.5:top==='suit'?0.95:top==='fur'?1:0.86},0,top==='fur'?0.9:0.45),
-  h:mk({roughness:0.58,side:THREE.DoubleSide},0,0.75),l:mk({roughness:0.4},0,0.5),m:mk({roughness:0.3,metalness:0.55,emissive:0x2a1c06},0,0.7),g:mk({roughness:0.08},0,0.9),b:mk({roughness:0.62},0.35,0.55)}}
+  h:mk({roughness:0.58,side:THREE.DoubleSide},0,0.75),l:mk({roughness:0.4,envMapIntensity:0.5},0,0.5),m:mk({roughness:0.28,metalness:0.65,emissive:0x2a1c06,envMapIntensity:1.2},0,0.7),g:mk({roughness:0.08,envMapIntensity:0.9},0,0.9),b:mk({roughness:0.62},0.35,0.55)}}
 // merges primitives per rigid segment, one mesh per material kind; colours can be a function of position
 class PartsM{constructor(){this.l=[]}
  add(geo,col,k='c',x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1){_be.set(rx,ry,rz);_bq.setFromEuler(_be);_bm.compose(_bp.set(x,y,z),_bq,_bs.set(sx,sy,sz));
@@ -765,10 +740,10 @@ class PartsM{constructor(){this.l=[]}
   g.applyMatrix4(_bm);this.l.push([g,col,k]);return this}
  build(M,fx){const by={};for(const it of this.l)(by[it[2]]=by[it[2]]||[]).push(it);const grp=new THREE.Group();
   for(const k in by){let n=0;for(const[g]of by[k])n+=g.attributes.position.count;const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Float32Array(n*3);let o=0;
-   const amp=k==='h'?0.22:k==='c'?0.07:k==='s'?0.035:k==='b'?0.12:0.02,fq=k==='h'?140:k==='b'?40:60;
+   const amp=k==='h'?0.22:k==='c'?0.07:k==='s'?0.035:k==='b'?(M===WM?0.03:0.12):k==='w'?0.22:k==='k'?0.12:k==='p'?0.05:0.02,fq=k==='h'?140:k==='b'?40:60;
    for(const[g,c]of by[k]){const P=g.attributes.position,cnt=P.count;pos.set(P.array,o*3);nor.set(g.attributes.normal.array,o*3);const C=g.attributes.color;if(c!=null)_bc.set(c);
     for(let i=0;i<cnt;i++){let r,gg,b;if(c==null&&C){r=C.getX(i);gg=C.getY(i);b=C.getZ(i)}else{r=_bc.r;gg=_bc.g;b=_bc.b}
-     const px=P.getX(i),py=P.getY(i),pz=P.getZ(i);const nv=1-amp+amp*(k==='h'?vnz(px*fq,py*fq*0.25,pz*fq):vnz(px*fq,py*fq,pz*fq));
+     const px=P.getX(i),py=P.getY(i),pz=P.getZ(i);const nv=1-amp+amp*(k==='h'?vnz(px*fq,py*fq*0.25,pz*fq):k==='w'?vnz(px*380,py*380,pz*18):vnz(px*fq,py*fq,pz*fq));
      col[(o+i)*3]=r*nv;col[(o+i)*3+1]=gg*nv;col[(o+i)*3+2]=b*nv}o+=cnt;g.dispose()}
    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.computeBoundingSphere();
    const mesh=new THREE.Mesh(geo,M[k]);grp.add(mesh)}
@@ -780,8 +755,15 @@ function limbG(r0,r1,len,bul=0,bp=0.35,n=14,seg=12){return gk('L'+[r0,r1,len,bul
  for(let i=0;i<=4;i++){const a=i/4*Math.PI/2;pts.push(new THREE.Vector2(Math.max(1e-4,Math.cos(a)*r0),-ct+Math.sin(a)*ct))}
  return new THREE.LatheGeometry(pts,n)})}
 // open-front coat skirt, optional lumpy fur
-function coatG(r0,r1,len,open,fur=0){return gk('C'+[r0,r1,len,open,fur],()=>{const pts=[];for(let i=0;i<=14;i++){const t=i/14;pts.push(new THREE.Vector2(r1+(r0-r1)*t+0.006*Math.sin(t*9),-len+len*t))}
- const g=new THREE.LatheGeometry(pts,26,Math.PI+open,Math.PI*2-open*2);if(fur){const p=g.attributes.position;g.computeVertexNormals();const N=g.attributes.normal;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),n=(vnz(x*45,y*45,z*45)-0.5)*fur;p.setXYZ(i,x+N.getX(i)*n,y+N.getY(i)*n,z+N.getZ(i)*n)}}g.computeVertexNormals();return g})}
+function mergeG(gs0){const gs=gs0.map(g=>g.index?g.toNonIndexed():g);let n=0;for(const g of gs)n+=g.attributes.position.count;const P=new Float32Array(n*3),N=new Float32Array(n*3);let o=0;for(const g0 of gs){const g=g0.index?g0.toNonIndexed():g0;P.set(g.attributes.position.array,o*3);N.set(g.attributes.normal.array,o*3);o+=g.attributes.position.count}const r=new THREE.BufferGeometry();r.setAttribute('position',new THREE.BufferAttribute(P,3));r.setAttribute('normal',new THREE.BufferAttribute(N,3));return r}
+function clipG(g0,pred){const g=g0.index?g0.toNonIndexed():g0,P=g.attributes.position,Nn=g.attributes.normal,keep=[];for(let t=0;t<P.count;t+=3){const cx=(P.getX(t)+P.getX(t+1)+P.getX(t+2))/3,cy=(P.getY(t)+P.getY(t+1)+P.getY(t+2))/3,cz=(P.getZ(t)+P.getZ(t+1)+P.getZ(t+2))/3;if(pred(cx,cy,cz))keep.push(t)}
+ const mk=A=>{const a=new Float32Array(keep.length*9);let o=0;for(const t of keep)for(let j=0;j<9;j++)a[o++]=A.array[t*3+j];return new THREE.BufferAttribute(a,3)};const r=new THREE.BufferGeometry();r.setAttribute('position',mk(P));r.setAttribute('normal',mk(Nn));return r}
+function coatG(r0,r1,len,open,fur=0,back=0){return gk('C'+[r0,r1,len,open,fur,back],()=>{const pts=[];for(let i=0;i<=14;i++){const t=i/14;pts.push(new THREE.Vector2(r1+(r0-r1)*t+0.006*Math.sin(t*9),-len+len*t))}
+ const furry=g=>{if(fur){const p=g.attributes.position;g.computeVertexNormals();const N=g.attributes.normal;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),n=(vnz(x*45,y*45,z*45)-0.5)*fur;p.setXYZ(i,x+N.getX(i)*n,y+N.getY(i)*n,z+N.getZ(i)*n)}}g.computeVertexNormals();return g};
+ if(!back)return furry(new THREE.LatheGeometry(pts,26,Math.PI+open,Math.PI*2-open*2));
+ // back vent: the top stays closed, the panels part below the seat so the legs can swing through
+ const A=furry(new THREE.LatheGeometry(pts,13,back,Math.PI-open-back)),B=furry(new THREE.LatheGeometry(pts,13,Math.PI+open,Math.PI-open-back));
+ const C=furry(new THREE.LatheGeometry(pts.filter(p=>p.y>-len*0.3),4,-back,back*2));return mergeG([A,B,C])})}
 // ---- torso (hips to neck) ----
 const TP=[[-0.075,0.13],[-0.03,0.15],[0.04,0.158],[0.11,0.15],[0.19,0.136],[0.27,0.138],[0.35,0.15],[0.43,0.166],[0.49,0.176],[0.545,0.177],[0.585,0.165],[0.62,0.132],[0.645,0.088],[0.665,0.058]];
 function torR(y){if(y<=TP[0][0])return TP[0][1];for(let i=1;i<TP.length;i++)if(y<=TP[i][0]){const a=TP[i-1],b=TP[i],t=(y-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*t}return TP[TP.length-1][1]}
@@ -844,18 +826,18 @@ function makeChar(c){
  const F=Object.assign({top:'suit',jacket:c.shirt,inner:0x1a1a1a,accent:gold,shoe:0x1c1712,sole:0x0c0a08,sleeve:null,shades:false,chain:false},c.fit||{});
  if(F.top==='tank'&&!F.sleeve)F.sleeve=sk;const bg=F.baggy?1.22:1;
  const jk=F.jacket,inn=F.inner,ac=F.accent,slv=F.sleeve||jk,T=F.top;
- const LK=T==='puffer'?0.03:T==='fur'?0.04:T==='trench'||T==='suit'||T==='robe'||T==='bomber'?0.014:T==='track'||T==='cloak'?0.01:0.004;
+ const BK=c.bulk||1;const LK=(BK-1)*0.08+(T==='puffer'?0.03:T==='fur'?0.04:T==='trench'||T==='suit'||T==='robe'||T==='bomber'?0.014:T==='track'||T==='cloak'?0.01:0.004);
  // ---- legs ----
  const legs=[],shins=[];
  for(const s of [-1,1]){
   const th=seg(body,0.09*s,0.95,0,p=>{if(SKEL){p.add(Sph(0.034,10,8),BONE,'b',0,0,0);p.add(boneG(0.016,0.44),BONE,'b',0,-0.01,0);return}
-   p.add(limbG(0.088*bg,0.058*bg,0.47,0.01*bg,0.32),pa,'c',0,0.03,0,0,0,0,1,1,1.05);
+   p.add(limbG(0.088*bg,0.058*bg,0.47,0.01*bg,0.32),pa,'c',0,0.03,0,0,0,0,BK,1,1.05*BK);
    if(F.top==='track')p.add(Bx(0.012,0.42,0.028),ac,'c',0.074*s*bg,-0.21,0,0,0,-0.04*s);
-   if(F.baggy)p.add(Sph(0.07,10,8),shade(pa,0.9),'c',0.03*s,-0.3,-0.01,0,0,0,0.9,1.3,1)});
+   if(F.baggy)p.add(Sph(0.062,10,8),pa,'c',0.012*s,-0.33,-0.004,0,0,0,0.92,1.5,0.95)});
   const sn=seg(th,0,-0.44,0,p=>{
    if(SKEL){p.add(Sph(0.024,10,8),BONE,'b',0,0,0);p.add(boneG(0.013,0.4),BONE,'b',0,-0.01,0);p.add(boneG(0.008,0.38,1.4),shade(BONE,0.92),'b',0.022*s,-0.02,0.01);
     p.add(Sph(0.03,10,8),BONE,'b',0,-0.425,0.005,0,0,0,1,0.8,1.1);for(let i=0;i<5;i++)p.add(boneG(0.006,0.11,1.5),BONE,'b',-0.028+i*0.014,-0.44,-0.02,Math.PI/2-0.15,0,0);return}
-   p.add(Sph(1,14,10),pa,'c',0,0.0,-0.004,0,0,0,0.058*bg,0.06,0.062*bg);p.add(limbG(0.057*bg,(F.baggy?0.055:0.04)*bg,0.41,0.011,0.27),pa,'c',0,0.02,0);
+   p.add(Sph(1,14,10),pa,'c',0,0.0,-0.004,0,0,0,0.058*bg*BK,0.06,0.062*bg*BK);p.add(limbG(0.057*bg,(F.baggy?0.055:0.04)*bg,0.41,0.011,0.27),pa,'c',0,0.02,0,0,0,0,BK,1,BK);
    p.add(Cyl(0.05*bg*(F.baggy?1.2:1),0.056*bg*(F.baggy?1.25:1),0.035,14),shade(pa,0.72),'c',0,-0.385,0);
    if(F.top==='track')p.add(Bx(0.012,0.36,0.026),ac,'c',0.054*s,-0.18,0);
    // sneaker: sculpted upper + sole + laces
@@ -873,7 +855,7 @@ function makeChar(c){
   const pc=new THREE.Color(pa),bc=new THREE.Color(0x24180f),jc=new THREE.Color(jk),ic=new THREE.Color(inn),skc=new THREE.Color(sk),acc=new THREE.Color(ac),o=new THREE.Color();
   const cover=T==='trench'||T==='robe'||T==='cloak'||T==='fur';
   const tcol=(x,y,z)=>{if(!cover&&y<0.095)o.copy(pc);else if(!cover&&y<0.125&&T!=='suit')o.copy(T==='bomber'||T==='track'?acc:bc);else o.copy(jc);
-   if(T==='tank'){const ax=Math.abs(x);if((z<0&&y>0.53-0.0*ax&&ax<0.09+0.4*(y-0.53))||(ax>0.115&&y>0.45)||(z>0&&y>0.6&&ax<0.08))o.copy(skc)}
+   if(T==='tank'&&y>0.125)o.copy(skc);
    if((T==='suit'||T==='trench')&&z<0&&Math.abs(x)<0.04+0.18*Math.max(0,y-0.3)&&y>0.3)o.copy(ic);
    if(T==='bomber'&&y<0.14&&y>0.095)o.copy(acc).multiplyScalar(0.85+0.15*Math.sin(x*400+z*400));
    return o.getHex()};
@@ -884,19 +866,19 @@ function makeChar(c){
    for(let i=0;i<3;i++)p.add(Sph(0.009,8,6),shade(jk,0.55),'c',-0.045,0.17+i*0.075,fz(0.17+i*0.075,0.045)-0.002);
    if(T==='suit'){p.add(Bx(0.026,0.19,0.008),ac,'c',0,0.43,fz(0.43)-0.006,0.05);p.add(Bx(0.036,0.02,0.01),ac,'c',0,0.535,fz(0.535)-0.007);p.add(Bx(0.036,0.02,0.008),ac,'c',-0.1,0.5,fz(0.5,0.1)-0.004);
     p.add(torsoG(LK+0.006,-0.08,0.13),jk,'c',0,0,0)}
-   if(T==='trench'){p.add(coatG(0.172,0.215,0.62,0.12),jk,'c',0,0.16,0,0,0,0,1.02,1,0.74);p.add(Cyl(0.168,0.168,0.045,22),shade(jk,0.7),'c',0,0.12,0,0,0,0,1.02,1,0.72);p.add(Bx(0.04,0.035,0.01),gold,'m',0,0.12,fz(0.12)-0.012);
+   if(T==='trench'){p.add(coatG(0.172,0.215,0.62,0.12,0,0.22),jk,'c',0,0.16,0,0,0,0,1.02,1,0.74);p.add(Cyl(0.168,0.168,0.045,22),shade(jk,0.7),'c',0,0.12,0,0,0,0,1.02,1,0.72);p.add(Bx(0.04,0.035,0.01),gold,'m',0,0.12,fz(0.12)-0.012);
     p.add(limbG(0.068,0.066,0.1,0,0.5,16),inn,'c',0,0.71,0.004);for(const q of [-1,1])p.add(Bx(0.07,0.09,0.012),jk,'c',0.06*q,0.63,fz(0.6,0.06)+0.005,0.5,0,-0.5*q)}}
-  if(T==='robe'){p.add(limbG(0.17,0.25,0.75,0,0.5,22),jk,'c',0,0.14,0,0,0,0,1.02,1,0.78);p.add(Tr(0.15,0.055,Math.PI*2),ac,'h',0,0.63,0,Math.PI/2,0,0,1.05,0.75,1);
+  if(T==='robe'){p.add(coatG(0.17,0.25,0.75,0.2,0,0.32),jk,'c',0,0.14,0,0,0,0,1.02,1,0.78);p.add(Tr(0.15,0.055,Math.PI*2),ac,'h',0,0.63,0,Math.PI/2,0,0,1.05,0.75,1);
    for(let i=0;i<9;i++){const xx=(i%2?1:-1)*0.025,yy=0.22+i*0.036;p.add(Bx(0.016,0.016,0.006),gold,'m',xx,yy,fz(yy,xx)-0.004,0,0,Math.PI/4)}p.add(Cyl(0.168,0.168,0.04,22),gold,'m',0,0.15,0,0,0,0,1.02,1,0.75)}
   if(T==='puffer'){for(const y of [0.13,0.25,0.37,0.49])p.add(Tr(1,0.22,Math.PI*2),shade(jk,0.96),'c',0,y,0,Math.PI/2,0,0,(torR(y)+LK)*torX(y)*0.95,(torR(y)+LK)*torZ(y)*0.95,0.11);
    p.add(Tr(0.075,0.03,Math.PI*2),jk,'c',0,0.665,0.004,Math.PI/2);p.add(Bx(0.008,0.5,0.008),0x101010,'l',0,0.36,fz(0.36)-0.02)}
   if(T==='track'){p.add(Bx(0.008,0.5,0.006),shade(jk,0.6),'c',0,0.37,fz(0.37)-0.003);p.add(Sph(0.01,6,4),0xdddddd,'m',0,0.6,fz(0.6)-0.005);p.add(limbG(0.066,0.07,0.07,0,0.5,16),jk,'c',0,0.71,0.004)}
   if(T==='bomber'){p.add(limbG(0.068,0.075,0.06,0,0.5,16),ac,'c',0,0.705,0.004);p.add(Bx(0.008,0.44,0.006),0xbfa060,'m',0,0.36,fz(0.36)-0.003);p.add(Bx(0.045,0.045,0.006),0xefe6cf,'c',-0.085,0.45,fz(0.45,0.085)-0.004)}
-  if(T==='tank'){for(const q of [-1,1]){p.add(Bx(0.03,0.13,0.006),jk,'c',0.085*q,0.585,fz(0.585,0.085)-0.001,0.35,0,-0.15*q);p.add(Bx(0.03,0.13,0.006),jk,'c',0.085*q,0.585,-fz(0.585,0.085)+0.001,-0.35,0,-0.15*q)}}
+  if(T==='tank'){p.add(clipG(torsoG(LK+0.005,0.08,0.672),(x,y,z)=>{const ax=Math.abs(x);if(y<0.455)return true;if(z<0)return y<0.515+0.0*ax&&ax<0.13||(ax>0.055&&ax<0.11&&y<0.68);return y<0.6&&ax<0.125||(ax>0.05&&ax<0.11)}),jk,'c',0,0,0)}
   if(T==='cloak'){p.add(Sph(0.045,12,6),ac,'c',0,0.46,fz(0.46)-0.004,Math.PI/2,0,0,1,1,0.25);for(let i=0;i<3;i++)p.add(Bx(0.008,0.06,0.006),0x111114,'c',-0.016+i*0.016,0.46,fz(0.46)-0.009,0,0,0.45);
-   const cape=new THREE.LatheGeometry([8,7,6,5,4,3,2,1,0].map(i=>new THREE.Vector2(0.17+i*0.012+0.004*Math.sin(i*1.7),0.6-i*0.16)),18,-Math.PI*0.42,Math.PI*0.84);p.add(cape,F.cape,'c',0,0,0.025,0,0,0,1.25,1,0.75);
+   const cape=new THREE.LatheGeometry([8,7,6,5,4,3,2,1,0].map(i=>new THREE.Vector2(0.17+i*0.018+0.004*Math.sin(i*1.7),0.6-i*0.115)),18,-Math.PI*0.42,Math.PI*0.84);p.add(cape,F.cape,'c',0,0,0.025,0,0,0,1.25,1,0.75);
    p.add(Cyl(0.168,0.168,0.05,22),ac,'l',0,0.11,0,0,0,0,1.02,1,0.72);for(const q of [-1,1])p.add(Sph(0.07,10,6),F.cape,'c',0.19*q,0.585,0.02,0,0,0,1,0.55,1)}
-  if(T==='fur'){p.add(coatG(0.205,0.24,0.98,0.2,0.022),jk,'h',0,0.62,0,0,0,0,1.04,1,0.76);p.add(torsoG(LK+0.008,0.3,0.66),jk,'h',0,0,0);p.add(Tr(0.13,0.065,Math.PI*2),shade(jk,1.05),'h',0,0.64,0.01,Math.PI/2,0,0,1.15,0.8,1);
+  if(T==='fur'){p.add(coatG(0.205,0.24,0.98,0.2,0.022,0.28),jk,'h',0,0.62,0,0,0,0,1.04,1,0.76);p.add(torsoG(LK+0.008,0.3,0.66),jk,'h',0,0,0);p.add(Tr(0.13,0.065,Math.PI*2),shade(jk,1.05),'h',0,0.64,0.01,Math.PI/2,0,0,1.15,0.8,1);
    p.add(Bx(0.1,0.36,0.01),inn,'c',0,0.38,fz(0.38)-0.03);p.add(limbG(0.07,0.075,0.08,0,0.5,16),inn,'c',0,0.715,0.004);
    p.add(Tr(0.1,0.018,Math.PI*2),0x1a1a1c,'l',0,0.645,0.0,Math.PI/2+0.25,0,0,1,1.1,1);for(const q of [-1,1])p.add(Cyl(0.035,0.035,0.022,14),0x1a1a1c,'l',0.085*q,0.62,-0.06,0,0,Math.PI/2)}
   if(F.chain){const cy=0.6;p.add(Tr(0.072,0.007,Math.PI*2),gold,'m',0,cy-0.03,fz(cy-0.03)*0.55,Math.PI/2-0.6,0,0,1,1,1);p.add(Sph(0.018,8,6),gold,'m',0,cy-0.095,fz(cy-0.095)-0.006,0,0,0,1,1.3,0.6);
@@ -922,7 +904,8 @@ function makeChar(c){
    if(F.shades){hp.add(Sph(1,14,10),0x08080c,'g',ec[0],ec[1]+0.001,ec[2]-0.016,0,0,0,0.019,0.0135,0.005);hp.add(Bx(0.004,0.003,0.09),gold,'m',0.075*s,ec[1]+0.004,-0.04)}}
   if(F.shades){const e=headPt(0,0.12,-0.006);hp.add(Bx(0.02,0.003,0.004),gold,'m',0,HY+e[1]+0.006,e[2]-0.008);hp.add(Bx(0.13,0.003,0.004),gold,'m',0,HY+e[1]+0.013,e[2]-0.004)}
   hp.add(limbG(0.05,0.053,0.12,0,0.5,14),sk,'s',0,HY-0.055,0.018,0.12,0,0,1,1,0.95);
-  if(hs==='short'||hs==='long'){hp.add(headGeo('hairS',0.006,(x,y,z)=>hairLine(x,y,z)),hr,'h',0,HY,0.004);hp.add(headGeo('hairS2',0.013,(x,y,z)=>hairLine(x,y,z,-0.1)&&y>-0.1),hr,'h',0,HY,0.004);hp.add(headGeo('hairS3',0.019,(x,y,z)=>y>0.55&&z<0.6),hr,'h',0,HY,0.004)}
+  const HCUT=hat==='cap'||hat==='bandana'?0.16:hat==='beanie'?0.02:hat==='hood'?-9:9;
+  if((hs==='short'||hs==='long')&&HCUT>-9){hp.add(headGeo('hairS'+HCUT,0.006,(x,y,z)=>hairLine(x,y,z)&&y<HCUT),hr,'h',0,HY,0.004);if(HCUT>1){hp.add(headGeo('hairS2',0.013,(x,y,z)=>hairLine(x,y,z,-0.1)&&y>-0.1),hr,'h',0,HY,0.004);hp.add(headGeo('hairS3',0.019,(x,y,z)=>y>0.55&&z<0.6),hr,'h',0,HY,0.004)}}
   if(hs==='long'){hp.add(Sph(1,14,12),hr,'h',0,HY-0.08,0.06,0.15,0,0,0.075,0.13,0.05);for(const q of [-1,1])hp.add(Sph(1,10,10),hr,'h',0.066*q,HY-0.05,0.02,0,0,0.1*q,0.02,0.1,0.045)}
   if(hs==='mohawk'){hp.add(headGeo('hairM',0.002,(x,y,z)=>hairLine(x,y,z)),shade(sk,0.68),'h',0,HY,0.004);for(let i=0;i<7;i++){const a=-0.75+i*0.32,q=headSculpt(0,Math.cos(a),Math.sin(a));hp.add(Cn(0.012,0.06,6),hr,'h',0,HY+q[1]+0.02*Math.cos(a),q[2]+0.02*Math.sin(a)+0.004,a,0,0,1,1,0.7)}}
   if(c.beard){hp.add(headGeo('beard',0.006,(x,y,z)=>y<-0.06&&z<0.25&&!(Math.abs(x)<0.26&&y>-0.56&&y<-0.37)&&!(z<-0.5&&y>-0.36)),hr,'h',0,HY,0.004);hp.add(headGeo('stache',0.006,(x,y,z)=>z<-0.4&&y>-0.39&&y<-0.31&&Math.abs(x)<0.3),hr,'h',0,HY,0.004)}
@@ -937,32 +920,29 @@ function makeChar(c){
  // ---- arms ----
  const arm=s=>{const puff=T==='puffer',fur=T==='fur';const ak=puff?0.016:fur?0.02:LK>0.01?0.006:0;
   const up=seg(torso,0.222*s,0.56,0,p=>{if(SKEL){p.add(Sph(0.03,10,8),BONE,'b',0,0,0);p.add(boneG(0.013,0.29),BONE,'b',0,-0.005,0);return}
-   p.add(Sph(1,14,10),slv,fur?'h':'c',0,-0.01,0,0,0,0,0.064+ak,0.062+ak,0.07+ak);p.add(limbG(0.055+ak,0.046+ak,0.3,0.008,0.4),slv,fur?'h':'c',0,-0.005,0);
+   const bare=slv===sk;p.add(Sph(1,14,10),slv,bare?'s':fur?'h':'c',-0.004,-0.022,0,0,0,0,(0.06+ak)*BK,0.056+ak,(0.066+ak)*BK);p.add(limbG(0.055+ak,0.046+ak,0.3,bare?0.014:0.008,bare?0.5:0.4),slv,bare?'s':fur?'h':'c',0,-0.005,0,0,0,0,BK,1,BK);
    if(puff)p.add(Tr(0.06,0.02,Math.PI*2),shade(slv,0.94),'c',0,-0.15,0,Math.PI/2);if(F.top==='track')p.add(Bx(0.012,0.28,0.018),ac,'c',(0.054+ak)*s,-0.15,0);
    if(F.tattoo){p.add(Bx(0.004,0.09,0.035),0x2a3a5a,'s',0.053*s,-0.13,0,0,0,0.05*s);p.add(Sph(0.016,6,4),0x7a1a2a,'s',0.052*s,-0.2,0,0,0,0,0.25,1,1)}});
   const fo=seg(up,0,-0.3,0,p=>{if(SKEL){p.add(Sph(0.022,10,8),BONE,'b',0,0,0);p.add(boneG(0.01,0.26),BONE,'b',0.008,-0.005,0);p.add(boneG(0.008,0.25,1.4),shade(BONE,0.92),'b',-0.01,-0.008,0.006);return}
-   p.add(Sph(1,12,10),slv,fur?'h':'c',0,0,0,0,0,0,0.048+ak,0.05+ak,0.05+ak);p.add(limbG(0.047+ak,0.035+ak*0.6,0.25,0.009,0.2),slv,fur?'h':'c',0,0.012,0);if(F.tattoo)p.add(Bx(0.004,0.08,0.026),0x2a3a5a,'s',0.043*s,-0.1,0,0,0,0.04*s);if(F.top==='track')p.add(Bx(0.012,0.22,0.018),ac,'c',(0.045+ak)*s,-0.115,0);
+   const bare2=slv===sk;p.add(Sph(1,12,10),slv,bare2?'s':fur?'h':'c',0,0,0,0,0,0,(0.048+ak)*BK,0.05+ak,(0.05+ak)*BK);p.add(limbG(0.047+ak,0.035+ak*0.6,0.25,bare2?0.012:0.009,0.2),slv,bare2?'s':fur?'h':'c',0,0.012,0,0,0,0,BK,1,BK);if(F.tattoo)p.add(Bx(0.004,0.08,0.026),0x2a3a5a,'s',0.043*s,-0.1,0,0,0,0.04*s);if(F.top==='track')p.add(Bx(0.012,0.22,0.018),ac,'c',(0.045+ak)*s,-0.115,0);
    p.add(Cyl(0.04+ak*0.6,0.041+ak*0.6,0.035,14),F.top==='suit'||F.top==='robe'?0xf2f0ea:F.top==='bomber'||F.top==='track'||F.top==='tank'?ac:F.top==='cloak'?0x15161a:shade(slv,0.8),F.top==='tank'?'s':'c',0,-0.245,0)});
-  const hd=seg(fo,0,-0.29,0,p=>{const K=SKEL?'b':'s',HC=SKEL?BONE:sk,fr=SKEL?0.55:1;
+  const hd=seg(fo,0,-0.258,0,s>0?null:p=>{const K=SKEL?'b':'s',HC=SKEL?BONE:sk,fr=SKEL?0.55:1;
    if(SKEL){for(let i=0;i<5;i++)p.add(boneG(0.004,0.045,1.6),BONE,'b',-0.016+i*0.008,-0.012,0);}else p.add(Sph(1,14,10),sk,'s',0,-0.045,-0.002,0,0,0,0.034,0.044,0.017);
    for(let i=0;i<4;i++){const fx=-0.022+i*0.0145,L=[0.026,0.018,0.016].map(v=>v*(i===3?0.82:i===0?0.95:1)),r=0.0078*(i===3?0.85:1)*fr;let y=-0.08,z=-0.004,a=0.85;
     for(let j=0;j<3;j++){p.add(limbG(r,r*0.9,L[j],0,0.5,8,4),HC,K,fx,y,z,a,0,0);y-=Math.cos(a)*L[j];z-=Math.sin(a)*L[j];a+=j===0?1.0:0.75}}
    {let y=-0.03,z=-0.012,a=0.5;const tx=-0.03*s;for(let j=0;j<2;j++){p.add(limbG(0.009*fr,0.0082*fr,0.025,0,0.5,8,4),HC,K,tx,y,z,a,0,0.6*s);y-=Math.cos(a)*0.022;z-=Math.sin(a)*0.022;a+=0.5}}});
   return{up,fo,hd}};
  const R=arm(1),Lf=arm(-1);
- const holder=new THREE.Group();holder.rotation.x=-Math.PI/2;R.hd.add(holder);
- const kp=new Parts();kp.add(Cyl(0.02,0.023,0.11,8),0x3a2616,0,0,0.01,Math.PI/2);kp.add(Bx(0.075,0.018,0.022),0x555a5e,0,0,-0.05);kp.add(Bx(0.01,0.042,0.2),0xd9dde0,0,0.004,-0.16);kp.add(Cn(0.021,0.055,4),0xd9dde0,0,0.004,-0.287,-Math.PI/2,0,0,0.45,1,1);
- const knife=new THREE.Group();knife.add(kp.build(toonMat(),OL_GUN));knife.scale.setScalar(1.3);knife.visible=false;holder.add(knife);
- const sp=new Parts();sp.add(Cyl(0.017,0.019,0.26,8),0x18181c,0,0,0.04,Math.PI/2);for(let i=0;i<6;i++)sp.add(Bx(0.024,0.024,0.012),0xd8c8a0,0,0,-0.07+i*0.042,0,0,Math.PI/4);
- sp.add(Cyl(0.021,0.023,0.03,8),0xc9a23a,0,0,0.185,Math.PI/2);sp.add(Cyl(0.055,0.055,0.012,12),0x3a3020,0,0,-0.1,Math.PI/2);sp.add(Bx(0.02,0.032,0.03),0xd2a83c,0,0,-0.12);
- for(let i=0;i<3;i++)sp.add(Bx(0.007,0.032,0.31),0xdfe4ea,0,0.004+i*i*0.006,-0.28-i*0.3,0.03+i*0.025);sp.add(Bx(0.004,0.007,0.92),0xffffff,0,-0.011+0.01,-0.58,0.04);
- sp.add(Cn(0.017,0.07,4),0xdfe4ea,0,0.04,-1.07,-Math.PI/2+0.08,0,0,0.4,1,1);
- const sword=new THREE.Group();sword.add(sp.build(toonMat(),OL_GUN));sword.visible=false;holder.add(sword);const holderL=new THREE.Group();holderL.rotation.x=-Math.PI/2;Lf.hd.add(holderL);const swB=new THREE.Object3D();swB.position.z=-0.15;sword.add(swB);const swT=new THREE.Object3D();swT.position.set(0,0.04,-1.08);sword.add(swT);
- const swordL=sword.clone();swordL.visible=false;holderL.add(swordL);const swBL=swordL.children[1],swTL=swordL.children[2];
- const gp=new Parts();gp.add(Cyl(0.02,0.022,0.11,8),0x141414,0,0,0.02,Math.PI/2);for(let i=0;i<3;i++)gp.add(Tr(0.021,0.005,Math.PI*2),0x2a2a2a,0,0,-0.01+i*0.03);gp.add(Bx(0.06,0.016,0.02),0x5a5e62,0,0,-0.045);
- gp.add(Bx(0.012,0.05,0.14),0xc8ccd0,0,0.006,-0.12);gp.add(Bx(0.012,0.03,0.07),0xc8ccd0,0,0.02,-0.215,-0.5);gp.add(Bx(0.013,0.012,0.03),0x1a1a1a,0,0.034,-0.16,0.6);gp.add(Cn(0.014,0.05,4),0xc8ccd0,0,0.04,-0.255,-Math.PI/2-0.6,0,0,0.4,1,1);gp.add(Bx(0.004,0.006,0.13),0xffffff,0,-0.019,-0.12);
- const gut=new THREE.Group();gut.add(gp.build(toonMat(),OL_GUN));gut.scale.setScalar(1.35);gut.visible=false;holder.add(gut);
- return{root,body,legs,shins,torso,head,hm,armR:R.up,armL:Lf.up,foreR:R.fo,foreL:Lf.fo,handL:Lf.hd,holder,holderL,knife,sword,swB,swT,swordL,swBL,swTL,gut,gun:null,muzzle:null,fl:null,fx,hitF:0,
+ const FK=SKEL?'b':'s',FC=SKEL?BONE:sk,FR=SKEL?0.6:1,mkFist=(s,mode,rx,rz)=>{const p=new PartsM();fistParts(p,s,mode,rx,rz,FC,FK,FR);return p.build(M)};
+ const holder=new THREE.Group();holder.rotation.x=-Math.PI/2;R.hd.add(holder);const holderL=new THREE.Group();holderL.rotation.x=-Math.PI/2;Lf.hd.add(holderL);
+ const GW=FIST_W.perp,rw=rgx(GW[0],GW[1],GW[2]),gunMount=new THREE.Group();gunMount.position.set(-rw[0],-rw[1],-rw[2]);holder.add(gunMount);
+ const fistG=mkFist(1,'perp',0.016,0.025);fistG.rotation.x=-GA;gunMount.add(fistG);
+ const mkMelee=(par,s)=>{const tilt=new THREE.Group();tilt.rotation.x=0.22;par.add(tilt);const Wa=FIST_W.axial,mm=new THREE.Group();mm.position.set(-s*Wa[0],-Wa[2],Wa[1]);tilt.add(mm);const f=mkFist(s,'axial',0.0135,0.0155);f.rotation.x=-Math.PI/2;f.visible=false;mm.add(f);return{mm,f}};
+ const MR=mkMelee(holder,1),ML=mkMelee(holderL,-1);
+ const knife=buildKnife();knife.visible=false;MR.mm.add(knife);const gut=buildGutKnife();gut.visible=false;MR.mm.add(gut);
+ const sword=buildKatana();sword.visible=false;MR.mm.add(sword);const swB=sword.children[1],swT=sword.children[2];
+ const swordL=buildKatana();swordL.visible=false;ML.mm.add(swordL);const swBL=swordL.children[1],swTL=swordL.children[2];
+ return{root,body,legs,shins,torso,head,hm,armR:R.up,armL:Lf.up,foreR:R.fo,foreL:Lf.fo,handL:Lf.hd,holder,holderL,gunMount,fistG,fistM:MR.f,fistML:ML.f,openL:Lf.hd.children[0],knife,sword,swB,swT,swordL,swBL,swTL,gut,gun:null,muzzle:null,fl:null,fx,hitF:0,
   mats:{skin:new THREE.MeshLambertMaterial({color:SKEL?BONE:sk}),hair:new THREE.MeshLambertMaterial({color:SKEL?BONE:hr})}}}
 
 // ---------------- grappling hook visuals ----------------
@@ -981,7 +961,7 @@ const JAR_PROTO=(()=>{const g=new THREE.Group();const p=new Parts();
  g.add(p.build(toonMat(),OL_GUN));
  const glass=new THREE.Mesh(Cyl(0.075,0.07,0.18,12),new THREE.MeshPhongMaterial({color:0x9fc0a0,transparent:true,opacity:0.32,shininess:120,specular:0xffffff,depthWrite:false}));g.add(glass);
  g.scale.setScalar(1.4);return g})();
-function setGun(a,def,idx){a.gunIdx=idx;a.gun=def;const m=a.model;if(m.gun)m.holder.remove(m.gun);const b=buildGun(def);m.holder.add(b.g);m.gun=b.g;m.muzzle=b.muzzle;m.fl=b.fl;a.ammo=def.mag;a.act=null;a.pumpT=0;if(a.isPlayer&&hudReady)ammoHud()}
+function setGun(a,def,idx){a.gunIdx=idx;a.gun=def;const m=a.model;if(m.gun)m.gunMount.remove(m.gun);const b=buildGun(def);m.gunMount.add(b.g);m.gun=b.g;m.muzzle=b.muzzle;m.fl=b.fl;a.ammo=def.mag;a.act=null;a.pumpT=0;if(a.isPlayer&&hudReady)ammoHud()}
 function setPistol(a,i){setGun(a,PISTOLS[i],i)}
 function goldOut(a){const mz=muzzlePos(a);for(let i=0;i<24;i++){const r=rsphere();spawnP(0,mz[0],mz[1],mz[2],r[0]*2.5,r[1]*2.5+1,r[2]*2.5,0.03,0.7,0xffe27a,3)}setPistol(a,a.isPlayer?selPistol:Math.floor(Math.random()*PISTOLS.length));a.act='draw';a.actT=0;snd('goldout',a.isPlayer?null:a.p);if(a.isPlayer)callout('GOLDEN GUN EMPTY')}
 function giveGolden(a){setGun(a,GOLDEN,-1);a.weapon='gun';snd('golden',a.isPlayer?null:a.p)}
@@ -989,14 +969,111 @@ function giveGolden(a){setGun(a,GOLDEN,-1);a.weapon='gun';snd('golden',a.isPlaye
 // ---------------- actors ----------------
 const actors=[];
 const BOTDEF=[
- ['Sludge',0x8e1a2a,0x7a1624,0xd6a27a,0x2a1a10,0xe0c050,{hat:'cap',fit:{top:'suit',jacket:0x8e1a2a,inner:0x15121a,accent:0xe0c050,shoe:0x2a1a12,sole:0x1a120c,shades:true,chain:true}}],
+ ['Sludge',0x8e1a2a,0x7a1624,0xd6a27a,0x2a1a10,0xe0c050,{bulk:1.07,hat:'cap',fit:{top:'suit',jacket:0x8e1a2a,inner:0x15121a,accent:0xe0c050,shoe:0x2a1a12,sole:0x1a120c,shades:true,chain:true}}],
  ['Grime',0x2f6fd6,0x1a1d24,0x8a5a3c,0x111111,0xdddddd,{hairStyle:'mohawk',fit:{top:'puffer',jacket:0x2f6fd6,inner:0x111111,accent:0xffffff,shoe:0xf4f2ee,sole:0xffffff,shades:true}}],
- ['Rat King',0x3a1450,0x231a2e,0xe0b896,0xa0522d,0x6a4a20,{hat:'crown',hairStyle:'long',fit:{top:'robe',jacket:0x3a1450,inner:0x6a2a8a,accent:0xf2eadc,shoe:0xc9a23a,sole:0x6a4a20,chain:true}}],
- ['Drain',0xd9a32b,0xd9a32b,0xc68e6a,0x3b2b1b,0x333333,{hairStyle:'bald',beard:true,fit:{top:'track',jacket:0xd9a32b,inner:0x1a1a1a,accent:0x1a1a1a,shoe:0xf4f2ee,sole:0xf4f2ee,shades:true,chain:true}}],
- ['Crowbar',0xf2f0ea,0x2f4a78,0x8a5a3c,0x111111,0xb0141c,{hat:'bandana',hairStyle:'short',fit:{top:'tank',jacket:0xf2f0ea,inner:0xf2f0ea,accent:0xd2a83c,shoe:0x111111,sole:0xf4f2ee,shades:true,chain:true,baggy:true,tattoo:true}}],
- ['Grimcloak',0x24262c,0x1c1d22,0xe0b896,0x111111,0x5a0f18,{hat:'hood',hairStyle:'none',fit:{top:'cloak',jacket:0x24262c,inner:0x111114,accent:0xc0182a,cape:0x5a0f18,shoe:0x15161a,sole:0x0c0c0e}}],
- ['Mold',0x2f6a3a,0x2a2620,0xf0c8a0,0xe8d070,0x7a3020,{hat:'beanie',fit:{top:'bomber',jacket:0x2f6a3a,inner:0x111111,accent:0x7a3020,sleeve:0xefe6cf,shoe:0xefe6cf,sole:0x7a3020}}]];
+ ['Rat King',0x3a1450,0x231a2e,0xe0b896,0xa0522d,0x6a4a20,{bulk:0.95,hat:'crown',hairStyle:'long',fit:{top:'robe',jacket:0x3a1450,inner:0x6a2a8a,accent:0xf2eadc,shoe:0xc9a23a,sole:0x6a4a20,chain:true}}],
+ ['Drain',0xd9a32b,0xd9a32b,0xc68e6a,0x3b2b1b,0x333333,{bulk:1.14,hairStyle:'bald',beard:true,fit:{top:'track',jacket:0xd9a32b,inner:0x1a1a1a,accent:0x1a1a1a,shoe:0xf4f2ee,sole:0xf4f2ee,shades:true,chain:true}}],
+ ['Crowbar',0xf2f0ea,0x2f4a78,0x8a5a3c,0x111111,0xb0141c,{bulk:1.08,hat:'bandana',hairStyle:'short',fit:{top:'tank',jacket:0xf2f0ea,inner:0xf2f0ea,accent:0xd2a83c,shoe:0x111111,sole:0xf4f2ee,shades:true,chain:true,baggy:true,tattoo:true}}],
+ ['Grimcloak',0x24262c,0x1c1d22,0xe0b896,0x111111,0x5a0f18,{bulk:1.04,hat:'hood',hairStyle:'none',fit:{top:'cloak',jacket:0x24262c,inner:0x111114,accent:0xc0182a,cape:0x5a0f18,shoe:0x15161a,sole:0x0c0c0e}}],
+ ['Mold',0x2f6a3a,0x2a2620,0xf0c8a0,0xe8d070,0x7a3020,{bulk:0.93,hat:'beanie',fit:{top:'bomber',jacket:0x2f6a3a,inner:0x111111,accent:0x7a3020,sleeve:0xefe6cf,shoe:0xefe6cf,sole:0x7a3020}}]];
 const TRN=9,TRAIL_MAT=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+// ---------------- weapons: real-world sizes, grip at the origin ----------------
+const GA=0.28; // pistol-grip rake: bottom of the grip sits further back
+const rgx=(x,y,z)=>[x,y*Math.cos(GA)+z*Math.sin(GA),-y*Math.sin(GA)+z*Math.cos(GA)];
+function pistolGrip(P,col,k,len=0.112,rx=0.016,rz=0.025,cap=0x1a1a1a){const kd=k==='g'?'g':k;
+ P.add(Cyl(rz,rz*1.06,len,18),col,kd,0,0,0,-GA,0,0,rx/rz,1,1);
+ for(const q of [-1,1])P.add(Sph(1,12,10),shade(col,0.78),kd,...rgx(q*(rx-0.001),-0.004,0.002),-GA,0,0,0.0035,len*0.36,rz*0.7);
+ P.add(Bx(rx*1.7,0.006,rz*1.9),cap,k==='g'?'g':'d',...rgx(0,-len/2-0.002,0.002),-GA,0,0);
+ P.add(Bx(rx*1.1,len*0.92,0.006),0x2a2b2e,k==='g'?'g':'d',...rgx(0,0,rz*0.98),-GA,0,0)}
+function triggerBits(P,y,z,dk,big=1){P.add(Tr(0.019*big,0.0034,Math.PI,8,12),dk,'d',0,y,z,0,Math.PI/2,Math.PI);P.add(Bx(0.0045,0.019,0.006),dk,'d',0,y+0.006,z+0.006,0.3,0,0)}
+function buildGun(p){const g=new THREE.Group(),P=new PartsM(),gold=!!p.gold,M=gold?'g':'m',D=gold?'g':'d',fc=p.col,gc=p.grip,dk=gold?0xb88a20:0x1b1c1f;
+ let mz=[0,0.075,-0.2];
+ if(p.kind==='rev'){const L=p.len*0.48,by=0.076,cy=by-0.015;
+  pistolGrip(P,gc,gold?'g':'w');
+  P.add(Bx(0.03,0.046,0.06),fc,M,0,0.064,-0.028);P.add(Bx(0.026,0.014,0.094),fc,M,0,by+0.016,-0.058);P.add(Bx(0.028,0.03,0.016),fc,M,0,0.07,0.006,0.25,0,0);
+  P.add(Bx(0.024,0.018,0.03),fc,M,0,0.044,-0.074);
+  P.add(Bx(0.008,0.026,0.012),dk,D,0,0.09,0.012,0.45,0,0);P.add(Bx(0.011,0.006,0.016),dk,D,0,0.104,0.022,0.2,0,0);
+  triggerBits(P,0.04,-0.046,dk,0.9);
+  P.add(Cyl(0.0215,0.0215,0.046,20),shade(fc,0.9),M,0,cy,-0.07,Math.PI/2);
+  for(let i=0;i<6;i++){const a=(i+0.5)*Math.PI/3;P.add(Bx(0.006,0.0055,0.032),shade(fc,0.6),M,Math.sin(a)*0.0205,cy+Math.cos(a)*0.0205,-0.07,0,0,-a)}
+  for(let i=0;i<6;i++){const a=i*Math.PI/3;P.add(Cyl(0.0048,0.0048,0.003,8),0x0a0a0a,'d',Math.sin(a)*0.0135,cy+Math.cos(a)*0.0135,-0.0935,Math.PI/2)}
+  P.add(Cyl(0.0035,0.0035,0.05,8),shade(fc,0.75),M,0,cy,-0.07,Math.PI/2);
+  P.add(Cyl(0.0088,0.0092,L,16),fc,M,0,by,-0.093-L/2,Math.PI/2);P.add(Bx(0.015,0.017,L*0.94),fc,M,0,by-0.012,-0.093-L*0.47);
+  P.add(Bx(0.008,0.006,L+0.01),shade(fc,0.85),M,0,by+0.0095,-0.093-L/2);P.add(Bx(0.003,0.011,0.012),dk,D,0,by+0.016,-0.088-L);P.add(Bx(0.012,0.004,0.008),dk,D,0,by+0.024,-0.016);
+  P.add(Cyl(0.0062,0.0062,0.003,10),0x050505,'d',0,by,-0.094-L,Math.PI/2);
+  if(!gold&&p.name!=='Rattler')P.add(Bx(0.0012,0.008,L*0.6),shade(fc,1.25),M,0.0088,by,-0.093-L*0.45);
+  if(p.name==='Rattler')for(let i=0;i<3;i++)P.add(Bx(0.018,0.004,0.01),dk,D,0,by+0.013,-0.11-i*0.03);
+  mz=[0,by,-0.096-L]}
+ else if(p.kind==='semi'){
+  pistolGrip(P,gc,'p',0.108,0.0155,0.024,0x111111);
+  P.add(Bx(0.026,0.033,0.19),fc,M,0,0.073,-0.062);for(let i=0;i<6;i++)for(const q of [-1,1])P.add(Bx(0.0015,0.026,0.0025),0x0e0e0e,'d',q*0.0131,0.073,0.012+i*0.0045);
+  P.add(Bx(0.002,0.012,0.03),0x0a0a0a,'d',0.0131,0.08,-0.03);P.add(Bx(0.024,0.022,0.15),gc,'p',0,0.046,-0.052);P.add(Bx(0.02,0.006,0.05),0x1a1a1a,'d',0,0.034,-0.1);
+  triggerBits(P,0.038,-0.044,0x1a1a1a,0.9);P.add(Bx(0.018,0.01,0.03),gc,'p',...rgx(0,0.058,0.03),-GA-0.5,0,0);
+  P.add(Bx(0.004,0.008,0.006),0x111111,'d',0,0.093,-0.15);P.add(Bx(0.016,0.007,0.008),0x111111,'d',0,0.093,0.02);for(const q of [-1,1])P.add(Sph(0.0012,4,3),0xf0f0f0,'b',q*0.004,0.095,0.016);
+  P.add(Cyl(0.0068,0.0068,0.004,10),0x0a0a0a,'d',0,0.074,-0.157,Math.PI/2);mz=[0,0.074,-0.16]}
+ else if(p.kind==='pump'){const BL=p.len*0.92;
+  pistolGrip(P,gc,'p',0.105,0.016,0.024,0x111111);
+  P.add(Bx(0.034,0.058,0.2),fc,M,0,0.07,-0.108);P.add(Bx(0.0025,0.024,0.06),0x0a0a0a,'d',0.0172,0.076,-0.09);
+  P.add(Cyl(0.0115,0.0115,BL,16),fc,M,0,0.083,-0.208-BL/2,Math.PI/2);P.add(Cyl(0.0098,0.0098,BL*0.84,14),shade(fc,0.82),M,0,0.057,-0.208-BL*0.42,Math.PI/2);
+  P.add(Cyl(0.022,0.022,0.17,14),gc,'p',0,0.06,-0.37,Math.PI/2,0,0,1,1,0.86);for(let i=0;i<6;i++)P.add(Tr(0.0222,0.0028,Math.PI*2,6,16),shade(gc,0.7),'p',0,0.06,-0.3-i*0.027,0,0,0,1,0.86,1);
+  P.add(Sph(0.0035,6,4),0xd8d8d8,'b',0,0.097,-0.204-BL);P.add(Cyl(0.007,0.007,0.003,10),0x050505,'d',0,0.083,-0.209-BL,Math.PI/2);
+  triggerBits(P,0.038,-0.044,0x161616,0.9);
+  P.add(Bx(0.03,0.034,0.03),fc,M,0,0.07,0.008);
+  mz=[0,0.083,-0.212-BL]}
+ else if(p.kind==='dbl'){const BL=p.len*0.86;
+  pistolGrip(P,gc,'w',0.11,0.017,0.025,0x2a1a10);
+  P.add(Bx(0.044,0.05,0.11),fc,M,0,0.06,-0.065);P.add(Bx(0.036,0.012,0.11),shade(fc,0.8),M,0,0.09,-0.06);
+  for(const q of [-1,1]){P.add(Cyl(0.0108,0.0108,BL,16),fc,M,q*0.0108,0.078,-0.12-BL/2,Math.PI/2);P.add(Cyl(0.0074,0.0074,0.003,10),0x050505,'d',q*0.0108,0.078,-0.121-BL,Math.PI/2);
+   P.add(Bx(0.007,0.02,0.014),dk,D,q*0.012,0.098,0.0,0.6,0,0)}
+  P.add(Bx(0.008,0.007,BL),shade(fc,0.8),M,0,0.092,-0.12-BL/2);P.add(Bx(0.03,0.022,0.17),gc,'w',0,0.058,-0.2);P.add(Cyl(0.006,0.006,0.05,8),dk,D,0,0.05,-0.115,0,0,Math.PI/2);
+  P.add(Bx(0.02,0.006,0.03),dk,D,0,0.099,-0.02,0,0.3,0);triggerBits(P,0.038,-0.046,dk,0.9);P.add(Bx(0.0045,0.019,0.006),dk,'d',0,0.044,-0.036,0.3,0,0);
+  mz=[0,0.078,-0.124-BL]}
+ g.add(P.build(WM));
+ const muzzle=new THREE.Object3D();muzzle.position.set(...mz);g.add(muzzle);
+ const fl=new THREE.Mesh(new THREE.OctahedronGeometry(p.pellets?0.075:0.05,0),new THREE.MeshBasicMaterial({color:0xffe08a}));fl.position.copy(muzzle.position);fl.position.z-=0.04;fl.scale.set(1,1,1.9);fl.visible=false;g.add(fl);
+ g.scale.setScalar(p.big||1);return{g,muzzle,fl}}
+// ---- melee: handle centred on the origin along z, blade toward -z, edge down (-y) ----
+function buildKnife(){const P=new PartsM();
+ P.add(Cyl(0.0135,0.0145,0.11,14),0x2a2620,'p',0,0,0.005,Math.PI/2,0,0,0.85,1,1.15);for(let i=0;i<5;i++)P.add(Tr(0.0145,0.0022,Math.PI*2,6,14),0x1a1714,'p',0,0,-0.035+i*0.02,0,0,0,0.85,1.15,1);
+ P.add(Cyl(0.015,0.012,0.012,12),0x5a5e62,'m',0,0,0.065,Math.PI/2);P.add(Bx(0.012,0.058,0.012),0x5a5e62,'m',0,0,-0.054);P.add(Sph(0.006,6,4),0x5a5e62,'m',0,0.03,-0.054);P.add(Sph(0.006,6,4),0x5a5e62,'m',0,-0.03,-0.054);
+ const bl=new THREE.Shape();bl.moveTo(0,0.013);bl.lineTo(0.13,0.012);bl.quadraticCurveTo(0.165,0.008,0.18,0.0);bl.quadraticCurveTo(0.15,-0.012,0.11,-0.015);bl.lineTo(0,-0.014);bl.lineTo(0,0.013);
+ const bg=new THREE.ExtrudeGeometry(bl,{depth:0.004,bevelEnabled:true,bevelThickness:0.0012,bevelSize:0.0012,bevelSegments:1,curveSegments:8});bg.translate(0,0,-0.002);
+ P.add(bg,0xd7dbe0,'b',0,0.0,-0.06,0,Math.PI/2,0);P.add(Bx(0.0012,0.004,0.13),0xffffff,'b',0.0028,-0.011,-0.13);P.add(Bx(0.0012,0.004,0.13),0xffffff,'b',-0.0028,-0.011,-0.13);
+ const g=new THREE.Group();g.add(P.build(WM));return g}
+function buildGutKnife(){const P=new PartsM();
+ P.add(Cyl(0.014,0.015,0.11,14),0x151515,'p',0,0,0.005,Math.PI/2,0,0,0.85,1,1.15);for(let i=0;i<3;i++)P.add(Bx(0.026,0.03,0.008),0x2e2e2e,'p',0,0,-0.03+i*0.03);
+ P.add(Bx(0.02,0.024,0.01),0x5a5e62,'m',0,0,-0.055);P.add(Cyl(0.015,0.012,0.012,12),0x5a5e62,'m',0,0,0.064,Math.PI/2);
+ const bl=new THREE.Shape();bl.moveTo(0,0.016);bl.lineTo(0.06,0.018);bl.lineTo(0.075,0.008);bl.quadraticCurveTo(0.082,0.004,0.088,0.012);bl.lineTo(0.12,0.02);bl.quadraticCurveTo(0.14,0.01,0.135,-0.004);bl.quadraticCurveTo(0.1,-0.03,0.04,-0.024);bl.lineTo(0,-0.018);bl.lineTo(0,0.016);
+ const bg=new THREE.ExtrudeGeometry(bl,{depth:0.0045,bevelEnabled:true,bevelThickness:0.0012,bevelSize:0.0012,bevelSegments:1,curveSegments:10});bg.translate(0,0,-0.00225);
+ P.add(bg,0xc9cdd2,'b',0,0,-0.06,0,Math.PI/2,0);P.add(Bx(0.0012,0.005,0.09),0xffffff,'b',0.003,-0.018,-0.12);
+ const g=new THREE.Group();g.add(P.build(WM));return g}
+function buildKatana(){const P=new PartsM();
+ P.add(Cyl(0.0145,0.0155,0.24,14),0x18181c,'k',0,0,0.075,Math.PI/2,0,0,0.85,1,1.2);
+ for(let i=0;i<9;i++)for(const q of [-1,1])P.add(Bx(0.018,0.004,0.016),0xd8c8a0,'k',0,0,-0.03+i*0.026,0,0,q*0.6+Math.PI/4);
+ P.add(Cyl(0.017,0.016,0.022,12),0xc9a23a,'g',0,0,0.205,Math.PI/2,0,0,0.85,1,1.2);P.add(Cyl(0.016,0.0155,0.012,12),0xc9a23a,'g',0,0,-0.048,Math.PI/2,0,0,0.85,1,1.2);
+ P.add(Cyl(0.038,0.038,0.007,18),0x2a241a,'d',0,0.002,-0.058,Math.PI/2,0,0,0.85,1,1.12);P.add(Bx(0.008,0.03,0.022),0xd2a83c,'g',0,0.002,-0.074);
+ const N=10,len=0.7;let prev=null;for(let i=0;i<N;i++){const t0=i/N,t1=(i+1)/N,z0=-0.085-len*t0,z1=-0.085-len*t1,y0=0.045*t0*t0,y1=0.045*t1*t1,w=0.03-0.006*t0,mz=(z0+z1)/2,my=(y0+y1)/2,ang=Math.atan2(y1-y0,-(z1-z0));
+  P.add(Bx(0.0062,w,len/N+0.002),0xdfe4ea,'b',0,my,mz,ang,0,0);P.add(Bx(0.0064,0.006,len/N+0.002),0xffffff,'b',0,my-w/2+0.004,mz,ang,0,0)}
+ P.add(Cn(0.015,0.05,4),0xdfe4ea,'b',0,0.048,-0.805,-Math.PI/2+0.07,0,0,0.42,1,1);
+ const g=new THREE.Group();g.add(P.build(WM));const swB=new THREE.Object3D();swB.position.set(0,0,-0.12);g.add(swB);const swT=new THREE.Object3D();swT.position.set(0,0.047,-0.82);g.add(swT);return g}
+// ---- fists: built around a handle along +Y (index finger at the top), back of the hand toward +X*s ----
+const _fv=new THREE.Vector3(),_fq=new THREE.Quaternion(),_fe=new THREE.Euler(),_fdn=new THREE.Vector3(0,-1,0);
+function fistParts(p,s,mode,rx,rz,HC,K,fr){
+ const segTo=(A,B,r0,r1)=>{const d=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],l=Math.hypot(d[0],d[1],d[2]);_fv.set(d[0]/l,d[1]/l,d[2]/l);_fq.setFromUnitVectors(_fdn,_fv);_fe.setFromQuaternion(_fq);p.add(limbG(r0,r1,l+r1*0.4,0,0.5,8,4),HC,K,A[0],A[1],A[2],_fe.x,_fe.y,_fe.z)};
+ const ys=[0.031,0.012,-0.007,-0.025],ph=[-0.5,0.5,1.45,2.2];
+ for(let i=0;i<4;i++){const rf=0.0082*(i===3?0.84:i===0?0.97:1)*fr,ax=rx+rf*0.92,az=rz+rf*0.92,y=ys[i];const pt=f=>[s*ax*Math.cos(f),y,-az*Math.sin(f)];
+  const kn=pt(ph[0]);p.add(Sph(rf*1.18,8,6),HC,K,kn[0],kn[1],kn[2]);
+  for(let j=0;j<3;j++){const A=pt(ph[j]),B=pt(ph[j+1]);segTo(A,B,rf*(1-j*0.07),rf*(0.93-j*0.07));p.add(Sph(rf*(0.97-j*0.07),8,6),HC,K,B[0],B[1],B[2])}}
+ if(mode==='perp'){
+  p.add(Sph(1,14,10),HC,K,s*(rx+0.009*fr),0.004,0.033,0,0.12*s,0,0.0105*fr,0.037,0.041);p.add(Sph(1,12,8),HC,K,s*(rx+0.004),0.004,0.012,0,0,0,0.009*fr,0.036,0.012);
+  p.add(Sph(1,12,10),HC,K,-s*0.003,-0.004,rz+0.009,0,0,0,0.014*fr,0.034,0.017);
+  const T0=[-s*(rx*0.4),0.026,rz+0.026],T1=[-s*(rx+0.006),0.044,rz*0.3],T2=[-s*(rx+0.005),0.05,-rz*0.6];segTo(T0,T1,0.0105*fr,0.0095*fr);p.add(Sph(0.0096*fr,8,6),HC,K,...T1);segTo(T1,T2,0.0095*fr,0.0085*fr)}
+ else{
+  p.add(Sph(1,14,10),HC,K,s*(rx+0.008*fr),-0.036,0.003,0,0,0,0.0105*fr,0.038,0.022);p.add(Sph(1,12,8),HC,K,s*(rx+0.004),-0.004,0.0,0,0,0,0.009*fr,0.014,0.02);
+  p.add(Sph(1,12,10),HC,K,-s*0.004,-0.05,0.005,0,0,0,0.013*fr,0.032,0.016);
+  const T0=[-s*(rx+0.002),-0.045,0.0],T1=[-s*(rx+0.006),-0.004,-rz*0.5],T2=[-s*(rx+0.004),0.026,-rz*0.75];segTo(T0,T1,0.0105*fr,0.0095*fr);p.add(Sph(0.0096*fr,8,6),HC,K,...T1);segTo(T1,T2,0.0095*fr,0.0085*fr)}}
+const FIST_W={perp:[0.012,0.0,0.077],axial:[0.01,-0.092,0.004]};
+
 function makeTrail(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(TRN*6),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(TRN*6),3));const idx=[];for(let i=0;i<TRN-1;i++){const q=i*2;idx.push(q,q+1,q+2,q+1,q+3,q+2)}g.setIndex(idx);const m=new THREE.Mesh(g,TRAIL_MAT);m.frustumCulled=false;m.visible=false;scene.add(m);return{m,pts:[]}}
 const _tb=new THREE.Vector3(),_tt=new THREE.Vector3();
 function updateTrail(a){trailFor(a.trail,a.act==='sword'&&!a.dead&&(a.weapon==='sword'||a.weapon==='dual')&&a.active,a.model.swB,a.model.swT);trailFor(a.trail2,a.act==='sword'&&!a.dead&&a.weapon==='dual'&&a.active,a.model.swBL,a.model.swTL)}
@@ -1035,10 +1112,10 @@ function makeActor(name,col,isPlayer){const a={name,isPlayer,active:!isPlayer,p:
  setPistol(a,isPlayer?selPistol:Math.floor(Math.random()*PISTOLS.length));actors.push(a);return a}
 const PLAYER_LOOKS=[
  {shirt:0x3a3d42,pants:0x1c1e22,skin:0xe0b090,hair:0x1e140c,band:0x4a3420,hairStyle:'short',fit:{top:'trench',jacket:0x3a3d42,inner:0x111214,accent:0xc9a23a,shoe:0xf2f0ea,sole:0xfafafa,shades:true,chain:true}},
- {shirt:0x24262c,pants:0x1c1d22,skin:0xe0b090,hair:0x1e140c,band:0x5a0f18,hairStyle:'none',hat:'hood',fit:{top:'cloak',jacket:0x24262c,inner:0x111114,accent:0xc0182a,cape:0x5a0f18,shoe:0x15161a,sole:0x0c0c0e}},
- {shirt:0xf2f0ea,pants:0x3b5a8a,skin:0xe0b090,hair:0x1e140c,band:0xb0141c,hairStyle:'short',hat:'bandana',fit:{top:'tank',jacket:0xf2f0ea,inner:0xf2f0ea,accent:0xd2a83c,shoe:0x111111,sole:0xf4f2ee,shades:true,chain:true,baggy:true,tattoo:true}},
+ {shirt:0x24262c,pants:0x1c1d22,skin:0xe0b090,hair:0x1e140c,band:0x5a0f18,bulk:1.04,hairStyle:'none',hat:'hood',fit:{top:'cloak',jacket:0x24262c,inner:0x111114,accent:0xc0182a,cape:0x5a0f18,shoe:0x15161a,sole:0x0c0c0e}},
+ {shirt:0xf2f0ea,pants:0x3b5a8a,skin:0xe0b090,hair:0x1e140c,band:0xb0141c,bulk:1.07,hairStyle:'short',hat:'bandana',fit:{top:'tank',jacket:0xf2f0ea,inner:0xf2f0ea,accent:0xd2a83c,shoe:0x111111,sole:0xf4f2ee,shades:true,chain:true,baggy:true,tattoo:true}},
  {skel:true,shirt:0xd8ceb2,pants:0xd8ceb2,skin:0xd8ceb2,hair:0xd8ceb2,band:0xd8ceb2,hairStyle:'none',fit:{top:'none'}},
- {shirt:0xf1ede4,pants:0x2b3a55,skin:0x7a4e34,hair:0x141010,band:0x18181c,eyes:0x2a1a10,hairStyle:'short',hat:'cap',capBack:true,stubble:true,fit:{top:'fur',jacket:0xf1ede4,inner:0x1b1b1e,accent:0xd2a83c,shoe:0xf4f2ee,sole:0xf4f2ee,shades:true,chain:true,chains2:true,baggy:true}}];
+ {shirt:0xf1ede4,pants:0x2b3a55,skin:0x7a4e34,hair:0x141010,band:0x18181c,eyes:0x2a1a10,bulk:1.06,hairStyle:'short',hat:'cap',capBack:true,stubble:true,fit:{top:'fur',jacket:0xf1ede4,inner:0x1b1b1e,accent:0xd2a83c,shoe:0xf4f2ee,sole:0xf4f2ee,shades:true,chain:true,chains2:true,baggy:true}}];
 let selFit=0;
 const player=makeActor('You',PLAYER_LOOKS[0],true);
 for(let i=0;i<12;i++){const d=BOTDEF[i%BOTDEF.length];makeActor(i<BOTDEF.length?d[0]:d[0]+' II',{shirt:d[1],pants:d[2],skin:d[3],hair:d[4],band:d[5],angry:true,...d[6]},false)}
@@ -1463,7 +1540,7 @@ function animate(a,dt){
  m.torso.rotation.y=lerp(m.torso.rotation.y,twist,kk);m.head.rotation.y=-m.torso.rotation.y;
  if(!a.dead){m.body.rotation.y=spinY;m.legs[0].rotation.z=lerp(m.legs[0].rotation.z,-spread,kk);m.legs[1].rotation.z=lerp(m.legs[1].rotation.z,spread,kk);if(a.stumps&&a.stumps.length&&Math.random()<0.35){const l=a.stumps[Math.floor(Math.random()*a.stumps.length)];l.getWorldPosition(_hv);spawnP(1,_hv.x,_hv.y,_hv.z,rand(-.5,.5),rand(-.5,.8),rand(-.5,.5),rand(0.03,0.05),1,BLOODC[0])}}
  updateTrail(a);
- m.gun.visible=a.weapon==='gun';m.knife.visible=a.weapon==='knife';m.sword.visible=a.weapon==='sword'||a.weapon==='dual';m.swordL.visible=a.weapon==='dual';m.gut.visible=a.weapon==='gut';
+ m.gun.visible=a.weapon==='gun';m.fistG.visible=a.weapon==='gun';m.fistM.visible=a.weapon!=='gun';m.fistML.visible=a.weapon==='dual';m.openL.visible=a.weapon!=='dual';m.knife.visible=a.weapon==='knife';m.sword.visible=a.weapon==='sword'||a.weapon==='dual';m.swordL.visible=a.weapon==='dual';m.gut.visible=a.weapon==='gut';
  if(a.gun.gold&&!a.dead&&a.weapon==='gun'&&Math.random()<0.45){m.muzzle.getWorldPosition(_hv);spawnP(0,_hv.x+rand(-.12,.12),_hv.y+rand(-.06,.1),_hv.z+rand(-.12,.12),0,rand(0.2,0.6),0,0.02,0.5,0xffe27a,0)}
  m.root.updateMatrixWorld(true);
  m.hm.getWorldPosition(_hv);a.headPos[0]=_hv.x;a.headPos[1]=_hv.y;a.headPos[2]=_hv.z;
