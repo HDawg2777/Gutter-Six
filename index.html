@@ -187,14 +187,14 @@ kbd{font:700 12px 'Chakra Petch',sans-serif;background:#232e23;border:1px solid 
   </div>
   <div id="menu">
     <div id="mp">
-      <h1>Gutter Six<small>Six-shot deathmatch in the sewers · play with friends or up to 12 bots · skatepark east, skate basin west</small></h1>
+      <h1>Gutter Six<small>Six-shot deathmatch in the sewers with your friends · skatepark east, skate basin west</small></h1>
       <div><h3>Weapon (headshots always kill · pistols: 3 body shots · shotguns shred up close)</h3><div id="guns"></div></div>
       <div><h3>Username</h3><div class="urow"><input id="uname" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Username"><span id="unote">Letters, numbers, spaces, _ . -</span></div></div>
       <div><h3>Friends here</h3><div id="plist">Just you right now. Send friends the link to this site and they show up here when they open it.</div></div>
       <div><h3>Outfit</h3><div class="seg" id="fit"><button data-f="0" class="on">Designer</button><button data-f="1">Vigilante</button><button data-f="2">Thug</button></div></div>
-      <div><h3>Bot skill</h3><div class="seg" id="diff"><button data-d="0">Easy</button><button data-d="1" class="on">Normal</button><button data-d="2">Hard</button></div></div>
+      <div hidden><h3>Bot skill</h3><div class="seg" id="diff"><button data-d="0">Easy</button><button data-d="1" class="on">Normal</button><button data-d="2">Hard</button></div></div>
       <button id="play">Play</button>
-      <div id="recs"><h3>Personal records · real players only</h3><table><thead><tr><th>Player</th><th>Kills</th><th>Deaths</th><th>K/D</th><th>Best streak</th><th>You vs them</th></tr></thead><tbody id="rt"></tbody></table><p id="rnote">Only kills between real players count. Bots never touch these numbers.</p></div>
+      <div id="recs"><h3>Personal records · real players only</h3><table><thead><tr><th>Player</th><th>Kills</th><th>Deaths</th><th>K/D</th><th>Best streak</th><th>You vs them</th></tr></thead><tbody id="rt"></tbody></table><p id="rnote">Only kills between real players count.</p></div>
       <div id="keys"></div>
       <div id="note">Keyboard and mouse needed. Click the game to lock the mouse; Esc pauses.</div>
     </div>
@@ -911,7 +911,7 @@ let selFit=0;
 const player=makeActor('You',PLAYER_LOOKS[0],true);
 for(let i=0;i<12;i++){const d=BOTDEF[i%BOTDEF.length];makeActor(i<BOTDEF.length?d[0]:d[0]+' II',{shirt:d[1],pants:d[2],skin:d[3],hair:d[4],band:d[5],angry:true,...d[6]},false)}
 const bots=actors.filter(a=>!a.isPlayer);
-let botCount=7;
+let botCount=0;
 function botActive(b,on){if(on){if(!b.active){b.active=true;b.dead=true;b.deadT=2.9;b.model.root.visible=true}}else if(b.active){if(b.board)dismount(b);clearLeeches(b,false);b.active=false;b.dead=true;b.deadT=99;b.model.root.visible=false;b.shadow.visible=false;b.grap.on=false;if(b.trail)b.trail.m.visible=false}}
 function setBotCount(n){botCount=n|0;if(bots.some(b=>b.proxy))return;bots.forEach((b,i)=>{if(i<botCount){if(!b.active){b.active=true;b.dead=true;b.deadT=2.9;b.model.root.visible=true}}else if(b.active){if(b.board)dismount(b);clearLeeches(b,false);b.active=false;b.dead=true;b.deadT=99;b.model.root.visible=false;b.shadow.visible=false;b.grap.on=false;if(b.trail)b.trail.m.visible=false}})}
 makeBoard(0xff3c8a,0xffd23a,0xf4f0e6,40,-2.5,Math.PI/2);makeBoard(0x23d5ff,0x111111,0xffd23a,40,2.5,Math.PI/2);makeBoard(0x7cff4a,0xb04aff,0xf4f0e6,33.5,1,0);makeBoard(0xffd23a,0xff3c8a,0x111111,-20,4,0.4);makeBoard(0xb04aff,0x23d5ff,0xf4f0e6,20,-4,2);makeBoard(0xff7a2a,0x111111,0xf4f0e6,-30,-10,1);makeBoard(0x23d5ff,0xff7a2a,0xffd23a,-14,-20,0);makeBoard(0xf4f0e6,0xc0182a,0x111111,14,20,3);makeBoard(0xff3c8a,0x7cff4a,0xf4f0e6,-42,0,1.57);makeBoard(0x111111,0xffd23a,0xff3c8a,-58,-9,0);makeBoard(0x7cff4a,0x23d5ff,0x111111,-70,10,0.8);makeBoard(0xffd23a,0xb04aff,0xf4f0e6,-46,-16,2.2);makeBoard(0xff3c8a,0x23d5ff,0xf4f0e6,-45,35,0);makeBoard(0x23d5ff,0xffd23a,0x111111,-10,34,0);makeBoard(0x7cff4a,0xff3c8a,0xf4f0e6,15,35,0);makeBoard(0xb04aff,0x7cff4a,0xffd23a,40,38,0);makeBoard(0xff7a2a,0x23d5ff,0xf4f0e6,-70,55,0);makeBoard(0xffd23a,0x111111,0xf4f0e6,26,46,0);
@@ -1695,7 +1695,7 @@ function netTick(t){const R=NET.room;if(!R)return;
   const send=b=>{try{R.emit('ev',{e:b}).catch(err=>{if(err&&err.code==='not_permitted'&&NET.canSend){NET.canSend=false;renderPlist()}})}catch(e){}};
   for(const e of all){const l=JSON.stringify(e).length+1;if(size+l>3600&&batch.length){send(batch);batch=[];size=10}batch.push(e);size+=l}if(batch.length)send(batch)}}
 function renderPlist(){const el=$('plist');if(!el)return;el.textContent='';
- if(!NET.room){el.textContent=NET.tried?'Can\'t reach the game server, so it\'s solo with bots for now. Refresh the page to try again.':'Connecting…';return}
+ if(!NET.room){el.textContent=NET.tried?'Can\'t reach the game server, so you\'re playing solo for now. Refresh the page to try again.':'Connecting…';return}
  if(!NET.others.length){el.textContent='Just you right now. Send friends the link to this site and they show up here when they open it.';return}
  for(const p of NET.others){const pr=p.presence||{};const s=document.createElement('span');s.className='pl'+(pr.on===1?'':' off');const d=document.createElement('span');d.className='dot';s.append(d,document.createTextNode((cleanName(pr.n)||'Someone')+(pr.on===1?' · in game':' · on menu')+(p.peer===NET.host&&!NET.isHost?' · hosting bots':'')));el.append(s)}
  if(!NET.canSend){const w=document.createElement('span');w.className='warn';w.textContent='Your shots aren\'t reaching the others. Try refreshing the page.';el.append(w)}}
@@ -1725,7 +1725,7 @@ function renderRecs(){const tb=$('rt');if(!tb)return;const rows=[];const all=Obj
  for(const r of rows.slice(0,40)){const tr=document.createElement('tr');if(r.id===NET.uid)tr.className='me';const vs=r.id===NET.uid?'—':my[r.id]?`${fin(my[r.id].k)|0}–${fin(my[r.id].d)|0}`:'0–0';
   for(const c of [r.id===NET.uid?r.n+' (you)':r.n,r.k,r.d,r.d?(r.k/r.d).toFixed(2):r.k?r.k.toFixed(2):'0.00',r.b,vs]){const td=document.createElement('td');td.textContent=String(c);tr.append(td)}tb.append(tr)}
  if(!rows.length){const tr=document.createElement('tr');const td=document.createElement('td');td.colSpan=6;td.textContent=NET.db?'No player-vs-player kills yet.':'Records show up once the game server is connected.';tr.append(td);tb.append(tr)}
- $('rnote').textContent=NET.recErr||'Only kills between real players count. Bots never touch these numbers. "You vs them" is your kills on them – their kills on you.'}
+ $('rnote').textContent=NET.recErr||'Only kills between real players count. "You vs them" is your kills on them – their kills on you.'}
 // username box
 {const u=$('uname');u.value=myName;const commit=()=>{const v=cleanName(u.value);if(!v){u.value=myName;return}myName=v;u.value=v;try{localStorage.setItem('g6name',v)}catch(e){}if(NET.myRec&&NET.myRec.n!==v){NET.myRec.n=v;recTouch()}$('unote').textContent='Saved';setTimeout(()=>$('unote').textContent='Letters, numbers, spaces, _ . -',1500)};
  u.addEventListener('change',commit);u.addEventListener('blur',commit)}
