@@ -210,7 +210,6 @@ kbd{font:700 12px 'Chakra Petch',sans-serif;background:#232e23;border:1px solid 
       <div><h3>Outfit</h3><div class="seg" id="fit"><button data-f="0" class="on">Designer</button><button data-f="1">Vigilante</button><button data-f="2">Thug</button><button data-f="3">Skeleton</button><button data-f="4">Hype</button></div></div>
       <div><h3>Map</h3><div class="seg" id="mapSel"><button data-v="0">Sewer</button><button data-v="1">Half Pipe</button><button data-v="2">Training Grounds</button></div></div>
       <div><h3>Mode</h3><div class="seg" id="modeSel"><button data-v="0">Deathmatch</button><button data-v="1">Snipers only</button></div></div>
-      <div><h3>Reload sound (click to hear it)</h3><div class="seg" id="rlsSel"><button data-v="0">Steel</button><button data-v="1">Classic</button><button data-v="2">Heavy</button><button data-v="3">Retro</button></div></div>
       <div><h3>Skate stance</h3><div class="seg" id="stSel"><button data-v="0">Regular</button><button data-v="1">Goofy</button><button data-v="2">Handstand</button></div></div>
       <div hidden><h3>Bot skill</h3><div class="seg" id="diff"><button data-d="0">Easy</button><button data-d="1" class="on">Normal</button><button data-d="2">Hard</button></div></div>
       <button id="play">Play</button>
@@ -712,16 +711,20 @@ function thunk(d,t,f,g){nz(d,t,0.06,'lowpass',f,f*0.3,1.5,g);tn(d,t,0.05,'sine',
 function slideN(d,t,f0,f1,dur,g){nz(d,t,dur,'bandpass',f0,f1,3,g)}
 function tinkle(d,t,n){for(let i=0;i<n;i++){const tt=t+0.18+i*0.045+Math.random()*0.03,f=rand(3200,5200);tn(d,tt,0.05,'sine',f,f*0.97,0.07);tn(d,tt+0.09,0.04,'sine',f*1.05,f,0.04);tn(d,tt+0.15,0.03,'sine',f*0.98,f,0.025)}}
 function ring(d,t,f,g,dur){[1,2.76,5.4,8.93].forEach((r,i)=>{const ff=f*r*(1+(Math.random()-0.5)*0.01);if(ff<12500)tn(d,t,dur/(1+i*0.7),i%2?'triangle':'sine',ff,ff*0.996,g/(1+i*0.9))})}
-let RLS=0;try{RLS=clamp(+(localStorage.getItem('g6rls')||0)|0,0,3)}catch(e){}
-function mClk(d,t,f,g,w){if(RLS===1)return clk(d,t,f,g,w);if(RLS===2){clk(d,t,f*0.6,g*1.15,(w||0.014)*1.7);tn(d,t,0.07,'sine',f*0.09,f*0.05,g*0.55);ring(d,t,f*0.28,g*0.16,0.32);return}if(RLS===3){tn(d,t,0.05,'square',f*0.42,f*0.3,g*0.2);tn(d,t+0.03,0.03,'square',f*0.6,f*0.6,g*0.12);return}clk(d,t,f,g,w);nz(d,t,0.025,'highpass',5200,7500,1,g*0.3);ring(d,t+0.002,f*0.55,g*0.2,0.2)}
-function mThunk(d,t,f,g){if(RLS===1)return thunk(d,t,f,g);if(RLS===2){thunk(d,t,f*0.55,g*1.3);tn(d,t,0.18,'sine',f*0.12,f*0.05,g*0.9);nz(d,t,0.09,'lowpass',f*0.8,f*0.2,1,g*0.4);return}if(RLS===3){tn(d,t,0.08,'square',f*0.22,f*0.12,g*0.24);return}thunk(d,t,f,g*0.75);clk(d,t,f*2.4,g*0.45);ring(d,t,f*1.2,g*0.16,0.28)}
-function mSlide(d,t,f0,f1,dur,g){if(RLS===1)return slideN(d,t,f0,f1,dur,g);if(RLS===2){nz(d,t,dur*1.5,'bandpass',f0*0.6,f1*0.6,5,g*1.1);nz(d,t,dur*1.5,'bandpass',f0*1.3,f1*1.3,12,g*0.4);return}if(RLS===3){tn(d,t,dur,'square',f0*0.3,f1*0.3,g*0.16);return}nz(d,t,dur,'bandpass',f0*1.8,f1*1.8,14,g*0.85);nz(d,t,dur,'bandpass',f0*3.2,f1*3.2,20,g*0.55);slideN(d,t,f0,f1,dur,g*0.45)}
+function mClk(d,t,f,g,w){clk(d,t,f,g,w);nz(d,t,0.025,'highpass',5200,7500,1,g*0.3);ring(d,t+0.002,f*0.55,g*0.2,0.2)}
+function mThunk(d,t,f,g){thunk(d,t,f,g*0.75);clk(d,t,f*2.4,g*0.45);ring(d,t,f*1.2,g*0.16,0.28)}
+function mSlide(d,t,f0,f1,dur,g){nz(d,t,dur,'bandpass',f0*1.8,f1*1.8,14,g*0.85);nz(d,t,dur,'bandpass',f0*3.2,f1*3.2,20,g*0.55);slideN(d,t,f0,f1,dur,g*0.45)}
+// 12 gauge loading: thumb a shell past the lifter into the tube until the shell stop clicks; finish with a pump rack
+function shellIn(d,t,g=1){clk(d,t,2300,0.16*g,0.01);nz(d,t+0.005,0.06,'bandpass',1500,900,2.5,0.3*g);tn(d,t+0.01,0.055,'sine',230,330,0.05*g);
+ clk(d,t+0.068,3900,0.5*g,0.006);nz(d,t+0.068,0.016,'highpass',4500,6500,1,0.22*g);tn(d,t+0.07,0.06,'sine',4300,4250,0.025*g);tn(d,t+0.072,0.05,'sine',140,85,0.32*g)}
+function pumpRack(d,t,g=1){nz(d,t,0.085,'bandpass',950,600,3,0.5*g);clk(d,t+0.075,1800,0.55*g,0.016);thunk(d,t+0.075,520,0.55*g);clk(d,t+0.095,2700,0.3*g,0.01);
+ nz(d,t+0.18,0.07,'bandpass',600,1150,3,0.45*g);clk(d,t+0.25,2400,0.7*g,0.012);thunk(d,t+0.25,660,0.6*g);tn(d,t+0.255,0.12,'sine',1500,1480,0.04*g)}
 function reloadSnd(d,t,k,st){
- if(k==='rev'){if(st==='open'){mClk(d,t,2400,0.35);mClk(d,t+0.05,1700,0.28);tinkle(d,t,4)}else if(st==='mid'){mSlide(d,t,1800,900,0.08,0.18)}else if(st==='insert'){mThunk(d,t,1200,0.5);mClk(d,t+0.01,3000,0.28)}else if(st==='close'){mClk(d,t,3200,0.55,0.02);tn(d,t,0.04,'triangle',1300,900,0.15);nz(d,t+0.02,0.12,'bandpass',4000,5000,8,0.05)}}
- else if(k==='semi'){if(st==='open'){mClk(d,t,2600,0.38);mSlide(d,t+0.03,1200,700,0.1,0.25)}else if(st==='mid'){mThunk(d,t+0.05,700,0.35);tn(d,t+0.07,0.06,'triangle',900,500,0.1)}else if(st==='insert'){mSlide(d,t,900,1600,0.07,0.25);mThunk(d,t+0.06,1000,0.6);mClk(d,t+0.065,2800,0.38)}else if(st==='rack'){mSlide(d,t,1400,800,0.06,0.35);mClk(d,t+0.06,2200,0.42);mSlide(d,t+0.09,900,1700,0.05,0.35);mClk(d,t+0.14,3000,0.58,0.02)}}
- else if(k==='pump'){if(st==='open'){mClk(d,t,2000,0.25)}else if(st==='insert'){mSlide(d,t,1600,900,0.06,0.35);mThunk(d,t+0.05,900,0.45);mClk(d,t+0.055,2400,0.3)}else{mSlide(d,t,1100,600,0.09,0.55);mClk(d,t+0.08,1500,0.6,0.02);mSlide(d,t+0.13,700,1300,0.08,0.55);mClk(d,t+0.2,2200,0.65,0.02)}}
- else if(k==='bolt'){if(st==='open'){mClk(d,t,1700,0.5);mSlide(d,t+0.05,1300,700,0.11,0.45)}else if(st==='close'){mSlide(d,t,700,1500,0.09,0.45);mClk(d,t+0.09,2700,0.65,0.02);mThunk(d,t+0.1,800,0.45)}else if(st==='mid'){mClk(d,t,1500,0.35);mSlide(d,t+0.03,900,500,0.08,0.25)}else{mSlide(d,t,600,1200,0.06,0.3);mThunk(d,t+0.05,1000,0.6);mClk(d,t+0.06,2900,0.45)}}
- else if(k==='dbl'){if(st==='open'){mClk(d,t,1600,0.5,0.025);mThunk(d,t,500,0.4)}else if(st==='mid'){tn(d,t,0.07,'sine',700,500,0.15);tn(d,t+0.08,0.07,'sine',650,480,0.12)}else if(st==='insert'){mThunk(d,t,1100,0.45);mThunk(d,t+0.18,1100,0.45);mClk(d,t+0.19,2500,0.25)}else{mClk(d,t,2000,0.7,0.03);mThunk(d,t,600,0.6)}}}
+ if(k==='boltc'){if(st==='open'){mClk(d,t,1700,0.5);mSlide(d,t+0.05,1300,700,0.11,0.45)}else{mSlide(d,t,700,1500,0.09,0.45);mClk(d,t+0.09,2700,0.65,0.02);mThunk(d,t+0.1,800,0.45)}return}
+ if(st==='open')nz(d,t,0.04,'bandpass',1300,900,2,0.18);
+ else if(st==='mid'){shellIn(d,t);shellIn(d,t+0.17,0.9)}
+ else if(st==='insert')shellIn(d,t);
+ else pumpRack(d,t)}
 function nz(dest,t,dur,type,f0,f1,q,g){const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type=type;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);f.Q.value=q;const a=AC.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(0.001,t+dur);s.connect(f);f.connect(a);a.connect(dest);s.start(t,Math.random()*0.5);s.stop(t+dur+0.02)}
 function tn(dest,t,dur,wave,f0,f1,g){const o=AC.createOscillator();o.type=wave;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);const a=AC.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(0.001,t+dur);o.connect(a);a.connect(dest);o.start(t);o.stop(t+dur+0.02)}
 const _cv=new THREE.Vector3();
@@ -1546,7 +1549,7 @@ function updateWeapon(a,dt){
   else if(a.act==='sword'){const S=SWORD[a.swType],ds=a.weapon==='dual'?0.85:1;if(!a.swingHit&&a.actT>=S.dur*ds*S.hit){a.swingHit=true;swordHit(a)}if(a.actT>=S.dur*ds)a.act=null}
   else if(a.act==='swing'){if(!a.swingHit&&a.actT>=0.12){a.swingHit=true;knifeHit(a)}if(a.actT>=0.45)a.act=null}
   else if(a.act==='draw'){if(a.actT>=(a.weapon==='sword'||a.weapon==='dual'?0.62:0.15))a.act=null}
-  else if(a.act==='fire'){if(g.kind==='bolt'&&a.ammo>0){if(!a.bs1&&a.actT>0.36){a.bs1=1;rlSnd(a,'open');ejectCasing(a,0xd8b34a,false)}if(!a.bs2&&a.actT>0.82){a.bs2=1;rlSnd(a,'close')}}if(a.actT>=g.rate)a.act=null}}
+  else if(a.act==='fire'){if(g.kind==='bolt'&&a.ammo>0){if(!a.bs1&&a.actT>0.36){a.bs1=1;snd('rl_boltc_open',a.isPlayer?null:a.p);ejectCasing(a,0xd8b34a,false)}if(!a.bs2&&a.actT>0.82){a.bs2=1;snd('rl_boltc_close',a.isPlayer?null:a.p)}}if(a.actT>=g.rate)a.act=null}}
  if(a.gun.gold&&a.ammo<=0&&!a.act&&!(a===player&&DEV.infAmmo))goldOut(a);
  if(inp.fire){
   if(a.weapon==='gun'){
@@ -2121,8 +2124,6 @@ try{selStance=clamp(+(localStorage.getItem('g6stance')||0)|0,0,2)}catch(e){}
 function segInit(id,get,set){const el=$(id);const paint=()=>[...el.children].forEach(x=>x.classList.toggle('on',+x.dataset.v===get()));paint();el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(+b.dataset.v);paint()})}
 segInit('mapSel',()=>MAP,v=>{MAP=v;try{localStorage.setItem('g6map',v)}catch(e){}});
 segInit('modeSel',()=>GMODE,v=>{GMODE=v;try{localStorage.setItem('g6mode',v)}catch(e){};renderGuns();renderDeadPicks()});
-function previewReload(){initAudio();if(!AC||!master)return;const k=PISTOLS[selPistol].kind,t=AC.currentTime+0.06,seq=k==='pump'?[['open',0],['insert',0.3],['insert',0.65],['rack',1.0]]:[['open',0],['mid',0.32],['insert',0.62],[k==='semi'?'rack':'close',0.95]];for(const[st,d]of seq)reloadSnd(master,t+d,k,st)}
-segInit('rlsSel',()=>RLS,v=>{RLS=v;try{localStorage.setItem('g6rls',v)}catch(e){}previewReload()});
 segInit('stSel',()=>selStance,v=>{selStance=v;try{localStorage.setItem('g6stance',v)}catch(e){}});
 $('diff').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;diff=+b.dataset.d;[...$('diff').children].forEach(x=>x.classList.toggle('on',x===b));save()});
 const KEYS=[['Move','W A S D'],['Look','Mouse'],['Shoot / stab','Left click'],['Aim','Right click'],['Jump','Space'],['Slide (no cooldown)','C'],['Sprint','Hold Shift'],['Dash (15 s)','X'],['Ride / hop off skateboard','B'],['Push skateboard','Shift'],['Skate stance','Regular · Goofy · Handstand (menu)'],['Sniper scope (Snipers mode)','Hold right click'],['Flip tricks (skateboard, in air)','C · +A heelflip · +D shove-it · +S 360 flip'],['Grab (in air) / manual (ground)','Hold right click / hold C'],['Music on / off · next song','M · N'],['Grappling hook','G'],['Throw Sploosh (3-kill streak)','T'],['Swap shoulder','Q · E · V · middle click'],['Gun / knife / katana / dual katanas / gut knife','1 · 2 · 3 · 4 · 5 · F · wheel'],['Parry / deflect bullets (katana)','Right click on the hammer click'],['Sword slices','W thrust · A/D slash · S spin · still chop · air plunge'],['Reload','R'],['Scores','Tab'],['Pause','Esc']];
