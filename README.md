@@ -33,5 +33,6 @@ Railway and Fly.io set up the same way. Static-only hosts like GitHub Pages or N
 
 - Up to 16 players at once.
 - Records count only kills between real players. They live in `records.json` next to the server.
+- Supply keys and gun skins are saved per player in `saves.json` next to the server (and in the player's browser as a backup). On Render's free plan, add a disk and set `SAVES_FILE=/var/data/saves.json` so they survive restarts.
 - There are no logins, so a player's record is tied to their browser. Clearing site data starts them fresh.
 - On a public site, anyone can read the dev menu passcode in the page source. Change `DEV_PASS` in `index.html` if you want, but don't treat it as real security.

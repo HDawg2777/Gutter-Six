@@ -28,6 +28,11 @@ const server = http.createServer((req, res) => {
 // ---- records (player-vs-player only), kept in a JSON file ----
 let records = {};
 try { records = JSON.parse(fs.readFileSync(REC_FILE, 'utf8')) || {}; } catch (e) { records = {}; }
+const SAVE_FILE = process.env.SAVES_FILE || path.join(DIR, 'saves.json');
+let saves = {};
+try { saves = JSON.parse(fs.readFileSync(SAVE_FILE, 'utf8')) || {}; } catch (e) { saves = {}; }
+let savesTimer = null;
+function savesSoon() { clearTimeout(savesTimer); savesTimer = setTimeout(() => fs.writeFile(SAVE_FILE, JSON.stringify(saves), () => {}), 1000); }
 let saveTimer = null;
 function saveSoon() {
   clearTimeout(saveTimer);
@@ -63,7 +68,7 @@ wss.on('connection', ws => {
     if (m.t === 'hello') {
       if (c.uid) return;
       c.uid = cleanId(m.uid) || ('u' + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 8));
-      send(ws, { t: 'welcome', peer: c.peer, uid: c.uid, peers: peerList(), recs: records });
+      send(ws, { t: 'welcome', peer: c.peer, uid: c.uid, peers: peerList(), recs: records, save: saves[c.uid] || {} });
       broadcast({ t: 'join', peer: c.peer, by: c.uid, presence: c.presence }, ws);
     } else if (!c.uid) return;
     else if (m.t === 'pres') {
@@ -73,6 +78,11 @@ wss.on('connection', ws => {
     } else if (m.t === 'ev') {
       if (typeof m.topic !== 'string' || !/^[a-z][a-z0-9_.-]{0,47}$/.test(m.topic)) return;
       broadcast({ t: 'ev', peer: c.peer, by: c.uid, topic: m.topic, data: m.data }, ws);
+    } else if (m.t === 'save') {
+      // a player's own skins and keys; the game validates them again on load
+      if (typeof m.k !== 'string' || !/^[a-z0-9_-]{1,24}$/i.test(m.k)) return;
+      const json = JSON.stringify(m.data || null); if (json.length > 8000) return;
+      (saves[c.uid] = saves[c.uid] || {})[m.k] = JSON.parse(json); savesSoon();
     } else if (m.t === 'rec') {
       const d = cleanRec(m.data); if (!d) return;
       records[c.uid] = d; saveSoon();                       // you can only write your own record
