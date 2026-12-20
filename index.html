@@ -122,6 +122,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1
 #dead .pk{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
 #dead .pk span{border:1px solid var(--line);padding:3px 9px;background:#0b100cd0;font-size:14px}
 #dead .pk span.on{border-color:var(--acc);color:var(--acc)}
+#news .ent{margin:0 0 8px}#news .ver{font:16px 'Black Ops One',sans-serif;color:var(--acc)}#news ul{margin:4px 0 0;padding-left:18px;font-size:14px}#news li{margin:2px 0}#news p{margin:4px 0;font-size:14px}#news .old[hidden]{display:none}#newsMore{font:inherit;font-weight:700;background:#121a14;color:var(--ink);border:1px solid var(--line);padding:6px 12px;min-height:36px;cursor:pointer;margin-top:4px}#newsMore:hover{border-color:var(--acc)}
 /* menu */
 #menu{position:absolute;inset:0;display:flex;align-items:stretch;background:linear-gradient(90deg,#0b100cf2 0,#0b100cd8 min(620px,100%),#0b100c40 100%);overflow:auto}
 #menu[hidden]{display:none}
@@ -201,6 +202,7 @@ kbd{font:700 12px 'Chakra Petch',sans-serif;background:#232e23;border:1px solid 
       <div><h3>Outfit</h3><div class="seg" id="fit"><button data-f="0" class="on">Designer</button><button data-f="1">Vigilante</button><button data-f="2">Thug</button><button data-f="3">Skeleton</button><button data-f="4">Hype</button></div></div>
       <div hidden><h3>Bot skill</h3><div class="seg" id="diff"><button data-d="0">Easy</button><button data-d="1" class="on">Normal</button><button data-d="2">Hard</button></div></div>
       <button id="play">Play</button>
+      <div id="news"><h3>What's new</h3><div id="newsBody"></div><button id="newsMore" hidden>Older updates</button></div>
       <div id="drops"><h3>Supply drops</h3><div class="drow"><span class="big" id="dropKeys">0</span><span>keys<br><small id="dropNext"></small></span><button id="dropOpen">Open a leech chest</button></div><p class="dim" style="margin:6px 0 0;font-size:13px">Every 20 kills earns a key. Each chest holds one skin for one specific gun. Common 62% · Rare 26% · Epic 10% · Legendary 2%.</p><div id="armory"></div></div>
       <div id="recs"><h3>Personal records · real players only</h3><table><thead><tr><th>Player</th><th>Kills</th><th>Deaths</th><th>K/D</th><th>Best streak</th><th>You vs them</th></tr></thead><tbody id="rt"></tbody></table><p id="rnote">Only kills between real players count.</p></div>
       <div id="keys"></div>
@@ -210,6 +212,38 @@ kbd{font:700 12px 'Chakra Petch',sans-serif;background:#232e23;border:1px solid 
   <div id="loading">Loading…</div>
 </div>
 <div id="dev" hidden><div class="dh"><b>DEV MENU</b><button id="devx" aria-label="Close">×</button></div><div id="devlock"><p>Enter passcode</p><input id="devpw" type="password" autocomplete="off"><button id="devgo">Unlock</button><p id="deverr"></p></div><div id="devbody" hidden></div></div>
+<script type="text/plain" id="g6notes"><!--G6-NOTES-START-->
+---
+tags:
+  - gutter-six
+  - patch-notes
+---
+
+# Gutter Six patch notes
+
+Back to [[Gutter Six]]. Everything below a version heading shows up in the game's "What's new" box, newest first. Stuff under Unreleased stays hidden until you give it a version number and ask Claude to ship it.
+
+Keep it to headings that start with `## ` and lines that start with `- `. Plain sentences work too. Bold, wikilinks and %%comments%% are fine, the game cleans them up.
+
+## Unreleased
+
+- 
+
+## v1.1 (Dec 19, 2026)
+
+- Added this "What's new" box. Patch notes now come straight from my notes, so you'll actually hear about changes
+- Nothing else changed in how the game plays
+
+## v1.0 (Dec 19, 2026)
+
+- Eight guns to pick from, plus the Golden Gun at a 6 kill streak
+- Knife, katana, dual katanas and gut knife. Katanas can parry bullets back at people
+- Skatepark on the east side and a skate basin on the west, with flip tricks, grabs and rail grinds
+- Kill streaks: Sploosh at 3, Golden Gun at 6, Heat Vision at 10
+- Leech chests with 13 gun skins, one key per 20 kills
+- Personal records against real players only, bots don't count
+
+<!--G6-NOTES-END--></script>
 <script>
 /* Self-hosted multiplayer bridge: gives the game the same room/db/user API it uses on claude.ai, backed by this site's server. */
 (function(){if(window.claude)return;
@@ -1827,6 +1861,19 @@ $('play').addEventListener('click',()=>{initAudio();musicStart();
  if(!started){started=true;NET.t0=Date.now();player.active=true;for(const b of bots){b.kills=0;b.deaths=0}player.kills=0;player.deaths=0;respawn(player)}
  else if(player.gunIdx!==selPistol&&!player.dead)setPistol(player,selPistol);
  running=true;paused=false;$('menu').hidden=true;$('hud').hidden=false;$('play').textContent='Resume';lock()});
+// ---------------- What's new (patch notes copied in from Obsidian) ----------------
+{const raw=(document.getElementById('g6notes')||{}).textContent||'';
+ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const inline=s=>esc(s.replace(/%%.*?%%/g,'').replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g,'$2').replace(/\[\[([^\]]+)\]\]/g,'$1')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'$1');
+ let txt=raw.replace('<!--G6-NOTES-START-->','').replace('<!--G6-NOTES-END-->','').replace(/^\s*---[\s\S]*?\n---\s*\n/,'').replace(/%%[\s\S]*?%%/g,'');
+ const ents=[];let cur=null;
+ for(const line of txt.split(/\r?\n/)){const h=line.match(/^##\s+(.+)/);if(h){cur={t:h[1].trim(),items:[]};ents.push(cur);continue}
+  if(!cur)continue;const l=line.trim();if(!l)continue;const b=l.match(/^[-*]\s+(?:\[[ x]\]\s+)?(.*)$/);if(b){if(b[1].trim())cur.items.push({li:b[1]})}else if(!/^#/.test(l))cur.items.push({p:l})}
+ const shown=ents.filter(e=>!/^unreleased\b/i.test(e.t)&&e.items.length);
+ const body=document.getElementById('newsBody'),more=document.getElementById('newsMore');
+ if(!shown.length){document.getElementById('news').hidden=true}else{
+  body.innerHTML=shown.map((e,i)=>{let h='',ul=false;for(const it of e.items){if(it.li){if(!ul){h+='<ul>';ul=true}h+='<li>'+inline(it.li)+'</li>'}else{if(ul){h+='</ul>';ul=false}h+='<p>'+inline(it.p)+'</p>'}}if(ul)h+='</ul>';return `<div class="ent${i?' old':''}"${i?' hidden':''}><div class="ver">${inline(e.t)}</div>${h}</div>`}).join('');
+  if(shown.length>1){more.hidden=false;more.addEventListener('click',()=>{const open=more.dataset.open!=='1';more.dataset.open=open?'1':'0';body.querySelectorAll('.old').forEach(x=>x.hidden=!open);more.textContent=open?'Hide older updates':'Older updates'})}}}
 // ---------------- dev menu (hidden: backquote key + passcode) ----------------
 let devOpen=false,devUnlocked=false;try{devUnlocked=localStorage.getItem('g6dev')==='ok'}catch(e){}
 const DEV_PASS='sewerking';
