@@ -703,10 +703,9 @@ function makeGunBuf(s){const sr=AC.sampleRate,n=Math.floor(sr*1.4),b=AC.createBu
 function gunshot(dest,t,g){const s=g&&g.snd||{p:1,w:1},k=g?g.name:'?';let v=GUNBUF.get(k);if(!v){v=[0,1,2].map(()=>makeGunBuf(s));GUNBUF.set(k,v)}
  const src=AC.createBufferSource();src.buffer=v[Math.floor(Math.random()*v.length)];src.playbackRate.value=rand(0.96,1.04);
  const og=AC.createGain();og.gain.value=DEV.gunVol;src.connect(og);og.connect(dest);src.start(t);
- if(!g||g.kind==='rev'){nz(dest,t+0.12,0.02,'bandpass',2800,2100,5,0.2);tn(dest,t+0.12,0.015,'square',1700,1300,0.06);nz(dest,t+0.145,0.015,'bandpass',2200,1800,5,0.14)}
- else if(g.kind==='semi'){clk(dest,t+0.018,2600,0.32);nz(dest,t+0.022,0.045,'bandpass',1500,900,3,0.2);tinkle(dest,t+0.15,1)}
+ if(g&&g.kind==='semi')tinkle(dest,t+0.15,1);
  if(g&&g.gold){tn(dest,t+0.05,0.8,'sine',2093,2090,0.09);tn(dest,t+0.09,0.9,'sine',3136,3130,0.06);nz(dest,t,0.5,'highpass',7000,9000,1,0.06)}
- if(g&&g.sa){const c=t+Math.min(0.32,g.rate*0.6);nz(dest,c,0.012,'bandpass',3300,2600,6,0.22);nz(dest,c+0.05,0.016,'bandpass',2400,1900,6,0.3);tn(dest,c+0.05,0.012,'square',950,700,0.08)}}
+}
 function clk(d,t,f,g,dur=0.014){nz(d,t,dur,'bandpass',f,f*0.75,6,g);tn(d,t,dur*0.8,'square',f*0.45,f*0.3,g*0.25)}
 function thunk(d,t,f,g){nz(d,t,0.06,'lowpass',f,f*0.3,1.5,g);tn(d,t,0.05,'sine',f*0.25,f*0.12,g*0.6)}
 function slideN(d,t,f0,f1,dur,g){nz(d,t,dur,'bandpass',f0,f1,3,g)}
